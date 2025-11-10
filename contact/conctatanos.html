@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" type="image/x-icon" href="../Cancionero/Src/icon/img.ico">
+    <title>Cancionero --  240709 -- ¿Tienes alguna duda?</title>
+</head>
+<body>
+    <h2>FORMULARIO DE CONTACTO</h2>
+    <hr>
+    
+    <form>
+        <fieldset>
+            <legend>Contáctanos:</legend>
+            <h3>Déjanos tus datos</h3>
+            <hr>
+            
+            <label for="nombrecontacto">Nombre:</label><br>
+            <input id="nombrecontacto" type="text" size="70" required placeholder="Escribe tu nombre para poder contactarte...">
+            <br><br>
+            
+            <label for="emailContacto">Correo Electrónico:</label><br>
+            <input id="emailContacto" type="email" size="90" required placeholder="correo@dominio.ext">
+            <br><br>
+            
+            <label for="telefonocontacto">Número Telefónico:</label><br>
+            <select id="tipoTelefono">
+                <option value="fijo">Fijo</option>
+                <option value="movil">Móvil</option>
+            </select>
+            <input type="tel" id="telefonocontacto" placeholder="Ej: (595)-548-24-14" pattern="[0-9]{3}-[0-9]{3}-[0-9]{2}-[0-9]{2}">
+            <br><br>
+            
+            <label for="asuntoMensaje">Asunto:</label><br>
+            <input id="asuntoMensaje" type="text" size="70" required placeholder="Título del mensaje">
+            <br><br>
+            
+            <label for="mensaje">Describe tu inquietud:</label><br>
+            <textarea id="mensaje" style="resize: none;" cols="100" rows="10" placeholder="Escribe tu mensaje aquí..."></textarea>
+        </fieldset>
+        <br>
+        
+        <input type="submit" value="Enviar Reporte">
+        <input type="reset" value="Limpiar Formulario">
+    </form>
+</body>
+</html>

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=2.0">
+    <title>Cancionero --  -- 240709 ---- Hate You  -- -- Poylow & BAUWZ</title>
+    <link rel="icon" href="Src/icon/img.ico" type="image/x-icon">
+   <style>
+        :root {
+            /* Base de tus colores */
+            --morado-oscuro: #5b2a83;
+            --morado-medio: #6d1967;
+            --morado-claro: #8d2a73;
+            --neon-morado: #7700ff;
+            --neon-rosa: #ff0062;
+            --neon-azul: #2ad4e0;
+            --fondo-oscuro: #0f0a19;
+            
+            /* Mezcla con paletas proporcionadas */
+            --principal: #7d3cb3;
+            --secundario: #c445d4;
+            --acento-electrico: #2ad4e0;
+            --acento-calido: #ff7bac;
+            --texto-claro: #ffffff;
+            --texto-suave: rgba(255, 255, 255, 0.85);
+            --sombra-neon: 0 0 15px rgba(119, 0, 255, 0.8);
+            --sombra-rosa: 0 0 15px rgba(255, 0, 98, 0.7);
+            --sombra-azul: 0 0 15px rgba(42, 212, 224, 0.7);
+        }
+
+        /* --- ANIMACIONES CLAVE --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px var(--neon-morado); }
+            50% { box-shadow: 0 0 30px var(--neon-rosa), 0 0 40px var(--neon-morado); }
+        }
+
+        @keyframes slideBackground {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* --- ESTILOS GENERALES Y TIPOGRAFÍA --- */
+        body {
+            background-color: var(--fondo-oscuro);
+            background: linear-gradient(-45deg, #0f0a19, #1a1133, #2a1040, #0f0a19);
+            background-size: 400% 400%;
+            animation: slideBackground 15s ease infinite;
+            color: var(--texto-suave);
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h2, h3, h4 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--texto-claro);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            font-size: 2.5em;
+            font-weight: 900;
+            text-shadow: 0 0 10px var(--neon-azul), 0 0 20px var(--neon-morado);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        h3 {
+            font-size: 1.8em;
+            font-weight: 700;
+            text-align: center;
+            margin-top: 50px;
+            padding-bottom: 15px;
+            position: relative;
+        }
+
+        h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--acento-electrico), transparent);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        h4 {
+            font-size: 1.1em;
+            font-weight: 400;
+            color: var(--texto-suave);
+            text-shadow: 0 0 5px var(--principal);
+        }
+
+        hr {
+            border: 0;
+            height: 2px;
+            background-image: linear-gradient(to right, transparent, var(--acento-calido), transparent);
+            margin: 25px 0;
+        }
+
+        /* --- CONTENEDOR PRINCIPAL DE LA CANCIÓN --- */
+        body > div:first-child {
+            background: linear-gradient(145deg, rgba(93, 42, 131, 0.6), rgba(109, 25, 103, 0.6));
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--sombra-neon);
+            max-width: 500px;
+            margin: 0 auto 50px auto;
+            text-align: center;
+            border: 1px solid var(--secundario);
+            position: relative;
+            animation: fadeInUp 0.8s ease-out;
+            overflow: hidden; /* Para el efecto de borde animado */
+        }
+        
+        body > div:first-child::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--neon-azul), var(--neon-rosa), var(--neon-morado), var(--neon-azul));
+            border-radius: 20px;
+            z-index: -1;
+            animation: glow 3s linear infinite;
+            opacity: 0.7;
+        }
+
+        body > div:first-child img {
+            border-radius: 15px;
+            border: 4px solid var(--neon-azul);
+            box-shadow: var(--sombra-azul);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        body > div:first-child img:hover {
+            transform: scale(1.08) rotate(2deg);
+            box-shadow: 0 0 30px var(--neon-azul);
+        }
+
+        /* --- LETRA DE LA CANCIÓN --- */
+        body > div:nth-child(2) {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+            border-radius: 15px;
+            border-left: 5px solid var(--acento-electrico);
+            box-shadow: 0 0 15px rgba(42, 212, 224, 0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        body > div:nth-child(2) p {
+            font-size: 1.1em;
+            text-shadow: 0 0 3px rgba(255, 255, 255, 0.3);
+        }
+        
+        /* --- AUDIO Y VIDEO --- */
+        audio, video {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 15px;
+            box-shadow: var(--sombra-rosa);
+            outline: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        audio:hover, video:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 25px var(--neon-rosa);
+        }
+
+        audio::-webkit-media-controls-panel, video::-webkit-media-controls-panel {
+            background-color: rgba(93, 42, 131, 0.8);
+        }
+
+        /* --- TABLA DE ESTADÍSTICAS --- */
+        table {
+            width: 90%;
+            max-width: 800px;
+            border-collapse: collapse;
+            margin: 40px auto;
+            background: rgba(93, 42, 131, 0.4);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 25px rgba(119, 0, 255, 0.5);
+            border-radius: 15px;
+            overflow: hidden;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        td {
+            padding: 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--texto-suave);
+            vertical-align: middle;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        tr:last-child td { border-bottom: none; }
+        tr:nth-child(even) { background-color: rgba(0, 0, 0, 0.2); }
+        
+        tr:hover td {
+            background-color: rgba(255, 0, 98, 0.1);
+            transform: scale(1.02);
+        }
+
+        td img {
+            vertical-align: middle;
+            margin-right: 15px;
+            transition: transform 0.3s ease;
+        }
+        
+        tr:hover td img {
+            transform: rotate(10deg) scale(1.2);
+            filter: drop-shadow(0 0 5px var(--neon-azul));
+        }
+
+        /* --- NAVEGACIÓN INFERIOR --- */
+        body > div:last-child {
+            text-align: center;
+            margin-top: 50px;
+            padding-bottom: 30px;
+        }
+
+        body > div:last-child a {
+            color: var(--texto-claro);
+            background: linear-gradient(45deg, var(--principal), var(--secundario));
+            padding: 12px 22px;
+            margin: 5px;
+            border-radius: 30px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        body > div:last-child a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+
+        body > div:last-child a:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px var(--sombra-rosa);
+            background: linear-gradient(45deg, var(--acento-calido), var(--neon-rosa));
+        }
+
+        body > div:last-child a:hover::before {
+            left: 100%;
+        }
+    </style>
+</head>
+<body>
+    <!-- El contenido HTML no se ha modificado, solo se le han aplicado estilos -->
+    <div align="center" style="background-color: rgba(79, 30, 202, 0.8);">
+        <br>
+    <img src="https://ia903106.us.archive.org/23/items/src_20251106/portada2.jpg" onerror="this.src='Src/Imagenes/portada2.jpg'" align="middle" width="250" height="259">
+    <h2 >Hate You</h2>
+    <h4 >Autor: Poylow</h4>
+    <h4 >Intréprete: Poylow & BAUWZ</h4>
+    <hr>
+    </div>
+<div  align="center" >
+    <h3>LETRA DE LA CANCIÓN:</h3>
+    <p>
+       Gone somewhere and dyed my hair  <br>
+       It's much to bear and you don't care and I won't play along  <br>
+       I got you in my sight  <br>
+       I'll keep all the words you said to me  <br>
+       I'll get you, get you, get you, get you on your knees  <br>
+       Rewind all the things  <br>
+       You said that I should be  <br>
+       I'll get you, get you, get you, now you'll beg me: Please  <br>
+       Hey  <br>
+       Now I stay away, you were never meant to save me  <br>
+       Now I stay away, I won't hear you say you're sorry  <br>
+       Hate I even loved you  <br>
+       Hate I fell in love with you  <br>
+       Hate I even loved you  <br>
+       Hate I kinda fell in love with you  <br>
+       Hate I even loved you  <br>
+       Hate I fell in love with you  <br>
+       Hate I even loved you  <br>
+       Hate I kinda fell in love with you  <br>
+       With you, I cried with you  <br>
+       Now wanna be alone  <br>
+       I lied for you, I tried for you, you wouldn't play alone  <br>
+       I got you in my sight  <br>
+       I'll keep all the words you said to me  <br>
+       I'll get you, get you, get you, get you on your knees  <br>
+       Rewind all the things  <br>
+       You said that I should be  <br>
+       I'll get you, get you, get you, now you'll beg me: Please  <br>
+       Hey  <br>
+       Now I stay away, you were never meant to save me  <br>
+       Now I stay away, I won't hear you say you're sorry  <br>
+       Hate I even loved you  <br>
+       Hate I fell in love with you  <br>
+       Hate I even loved you  <br>
+       Hate I kinda fell in love with you  <br>
+       Hate I even loved you  <br>
+       Hate I fell in love with you  <br>
+       Hate I even loved you  <br>
+       Hate I kinda fell in love with you  <br>
+       With you  <br>
+       Oh, with you  <br>
+       In love with you  <br>
+       Now wanna be alone  <br>
+
+    </p>
+ </div  >
+ <br>
+  <h3  align="center">AUDIO</h3>
+<div  align="center">
+ <audio controls>
+     <source src="https://ia600800.us.archive.org/9/items/defqwop-heart-afire-ft.-strix/Poylow%20%26%20BAUWZ%20-%20Hate%20You.mp3" type="audio/mpeg"> 
+</audio>
+
+</div>
+<br>
+
+  <h3  align="center">VIDEO</h3>
+<div align="center">
+<video controls style="max-width: 100%; height: auto;">
+    <source src="https://download1326.mediafire.com/pbtxiaiogj1gCxQgoi5PNa6xm6XFi2xYYN3crqQw29SL7KF8y9CcYDPUElQvqQ0zCUSwy57SWZsSy_urfsolvj8_oOYJZs1WvWgFk_r_1Ef_lf8GwmaHoZVeqC63M1xr6cmIUWwVyE89OiJKip6aYOCchvTWWau5HLZwfgIhbLY5Zsg/z1j3358979289vq/Poylow+%26+BAUWZ+-+Hate+You.mp4">
+</Video>
+</div>
+<br>
+<br>
+<h3 align="center"> ESTADISTICAS EN PRINCIPALES PLATAFORMAS MUSICALES</h3>
+
+<br>
+<div align="center">
+   <table border="1">
+    <tr>
+         <td><img src="https://ia803106.us.archive.org/23/items/src_20251106/spotify.ico" onerror="this.src='Src/icon/spotify.ico'" align="middle" title="Spotify" width="32" height="32">
+        <td> 21,2 M   Reproducciones </td>
+        <td> No Disponible   "ME GUSTA" </td>
+    </tr>
+    <tr>
+        <td><img src="https://ia903106.us.archive.org/23/items/src_20251106/apple%20music.ico" onerror="this.src='Src/icon/apple music.ico'" align="middle" title="Apple Music" width="32" height="32">
+        <td colspan="2" align="center"> No Disponible en esta plataforma </td>
+    </tr>
+    <tr>
+        <td><img src="https://ia903106.us.archive.org/23/items/src_20251106/youtube.ico" onerror="this.src='Src/icon/youtube.ico'" align="middle" title="Youtube" width="32" height="32">
+        <td> 4,1 M   Reproducciones </td>
+        <td> 63,1 mil   ME GUSTA </td>
+    </tr>
+    <tr>
+        <td><img src="https://ia903106.us.archive.org/23/items/src_20251106/amazon_music.ico" onerror="this.src='Src/icon/amazon_music.ico'" align="middle" title="Amazon Music" width="32" height="32">
+        <td colspan="2" align="center"> No Disponible en esta plataforma </td>
+    </tr>
+    <tr>
+        <td><img src="https://ia903106.us.archive.org/23/items/src_20251106/deezer.ico" onerror="this.src='Src/icon/deezer.ico'" align="middle" title="Deezer" width="32" height="32">
+        <td colspan="2" align="center"> No Disponible en esta plataforma </td>
+    </tr>
+   </table>
+</div>
+<br>
+<br>
+        
+<a href="">1</a>  -
+<a href="">2</a>  -
+<a href="">3</a>  -
+<a href="">4</a>  -
+<a href="">5</a>  -
+<a href="">6</a>  -
+<a href="">7</a>  -
+<a href="">8</a>  -
+<a href="">9</a>  -
+<a href="">10</a> -
+<a href="">Siguiente</a>
+</body>
+</html>

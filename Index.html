@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Style.css">
+    <link rel="icon" href="Cancionero/Src/icon/img.ico" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <title>Cancionero Musical - 240709</title>
+ 
+</head>
+<body>
+    <!--Checkbox oculto para controlar el estado del menu lateral (Visible/No Visible)-->
+    <input type="checkbox" id="menu-toggle">
+    
+    <header>
+        <div class="header-izquierda">
+            <label for="menu-toggle" class="hamburgesa">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+            <h1>Bienvendios a mi Cancionero Musical</h1>
+            <form class="form-busqueda">
+                <input type="text" placeholder="Buscar canciones , artistas o albumnes...">
+                <button type="submit">
+                    <i class="fas fa-search"></i>
+                </button>
+            </form>
+        </div>
+    </header>
+
+    <div class="menu_lateral">
+        <aside>
+            <h2>Menú Principal</h2>
+            <nav>
+                <a onclick="cargarContenido('Cancionero/cancion1.html')">Canciones</a>
+                <a onclick="cargarContenido('Cancionero/cancion2.html')">Canciones</a>
+                <a onclick="cargarContenido('Cancionero/cancion3.html')">Canciones</a>
+                <a onclick="cargarContenido('Cancionero/cancion4.html')">Canciones</a>
+                <a onclick="cargarContenido('Cancionero/cancion5.html')">Canciones</a>
+                <a onclick="cargarContenido('Cancionero/cancion6.html')">Canciones</a>
+                <a onclick="cargarContenido('Cancionero/cancion7.html')">Canciones</a>
+                <a onclick="cargarContenido('Cancionero/cancion8.html')">Canciones</a>
+                <a onclick="cargarContenido('Cancionero/cancion9.html')">Canciones</a>
+                <a onclick="cargarContenido('Cancionero/cancion10.html')">Canciones</a>
+                <a onclick="cargarContenido('contact/artistas.html')" >Artistas</a>
+                <a onclick="cargarContenido('contact/exploreDecaed.html')">Décadas</a>
+                <a onclick="cargarContenido('contact/generosMusicales.html')" >Géneros Musicales</a>
+            </nav>
+        </aside>
+    </div>
+
+    <!--Overlay para cerrar menú al hacer clic fuera-->
+    <label for="menu-toggle" class="overlay"></label>
+
+    <div class="contenido-principal">
+        <div class="contenido" id="contenido-dinamico">
+            <h2>Contenido de la página principal</h2>
+            <p>Explora nuestro cancionero musical con una amplia variedad de canciones, artistas y géneros.</p>
+            <p>Utiliza el menú lateral para navegar por las diferentes categorías disponibles.</p>
+            <p>También puedes usar la barra de búsqueda en la parte superior para encontrar contenido específico.</p>
+        </div>
+    </div>
+
+   
+
+    <footer>
+         <div class="menu_inferior">
+        <nav>
+            <a onclick="cargarContenido('Cancionero/cancion1.html')" >Canciones</a>
+            <a onclick="cargarContenido('contact/nosotros.html')" >Acerca de Nosotros</a>
+            <a onclick="cargarContenido('contact/conctatanos.html')" >Contáctanos</a>
+            <a onclick="cargarContenido('contact/solicitudes.html')" >Solicitudes</a>
+            <a href="javascript:localStorage.removeItem('token'); alert('Sesión cerrada'); window.location.href='/logout';">Salir</a>        </nav>
+                <p>&#169; 2025 Cancionero Digital - Todos los derechos reservados| Diego Garrido Castillo  | Desarrollado como práctica Académica - APPWEB Práctica 05 &#169;</p>
+
+    </div>
+    </footer>
+
+    <script>
+   
+function cargarContenido(pagina) {
+    const contenedor = document.getElementById('contenido-dinamico');
+    
+    contenedor.innerHTML = '<p style="text-align: center;">Cargando...</p>';
+
+    fetch(pagina)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`Error HTTP: ${response.status}`);
+            }
+            return response.text();
+        })
+        .then(html => {
+            // 2. Crear un contenedor temporal para analizar el HTML
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = html;
+
+            // 3. Encontrar todos los scripts en el HTML cargado
+            const scripts = tempDiv.querySelectorAll('script');
+
+            // 4. Ejecutar cada script encontrado
+            scripts.forEach(script => {
+                const newScript = document.createElement('script');
+                if (script.src) {
+                    // Si es un script externo, copiamos el src
+                    newScript.src = script.src;
+                } else {
+                    // Si es un script inline, copiamos su contenido
+                    newScript.textContent = script.textContent;
+                }
+                // Añadimos el script al body para que se ejecute
+                document.body.appendChild(newScript);
+            });
+
+            // 5. Remover los scripts del contenido que se va a mostrar
+            // para que no aparezcan como texto en el contenedor.
+            scripts.forEach(script => script.remove());
+
+            // 6. Insertar el contenido (ya sin scripts) en el contenedor principal
+            contenedor.innerHTML = tempDiv.innerHTML;
+        })
+        .catch(error => {
+            console.error('Error al cargar el contenido:', error);
+            contenedor.innerHTML = `<h2>Error al cargar la página solicitada.</h2><p>${error.message}</p>`;
+        });
+}
+    </script>
+</body>
+</html>
+

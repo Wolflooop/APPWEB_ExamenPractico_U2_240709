@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" type="image/x-icon" href="../Cancionero/Src/icon/img.ico">
+    <title>Cancionero --  240709 -- ¿Te gustaria ver tu cancion favorita? </title>
+</head>
+<body>
+    <h2>FORMULARIO DE SOLICITUD DE NUEVA CANCION</h2>
+
+        <form>
+            
+            <fieldset>
+                <legend>
+                    Datos de la Cancion: 
+                </legend>
+                <br>
+                <label for="nombreCancion"> Nombre de la Cancion:  </label>
+                <input type="text" name="nombreCancion" id="nombreCancion" size="50" required placeholder="Por favor ingresa el nombre de la cancion..."></input>
+                <br><br>
+                <label for="autoresCancion">Autor (es):  </label>
+                <input type="text" name="autoresCancion" id="autoresCancion" size="80" placeholder="Ingresa al autor con su nombre completo y serparados por una coma (,)" required>
+                <br><br>
+                <label for="IntrepreteCancion">Intréprete:  </label>
+                <input type="text" name="IntrepreteCancion" id="IntrepreteCancion" size="50" required placeholder="Cantante Solista o Grupo Grupal Musical al que Intrépreta la cancion">
+                <br><br>
+                <label for="generoMusical">Escoge el (los) genero(s) al que pertences:  </label>
+                <select name="" id="" multiple>
+                    <option>Banda</option>
+                    <option>Rock</option>
+                    <option>Pop</option>
+                    <Option>Eletronica</Option>
+                    <option>Hip Hop</option>
+                    <optgroup label="Latina">
+                        <option>Reggae</option>
+                        <option>Reggaeton</option>
+                        <option>Salsa</option>
+                        <option>Bachata</option>
+                        <option>Trap</option>
+                         <option>Cumbia</option>
+                    </optgroup>
+                    <option>Intrumental</option>
+                    <option>Jazz</option>
+                    <optgroup label="Regional">
+                        <option>Huapangos</option>
+                        <option>Mariachi</option>
+                        <option>Ranchera</option>
+                        <option>Corridos</option>
+                        <option>Norteña</option>
+                    </optgroup>
+                    <optgroup label="Rock">
+                        <option>Alternativo</option>
+                        <option>Drilpop</option>
+                        <option>Grunge</option>
+                        <option>Heavy Metal</option>
+                        <option>Indie</option>
+                        <option>Progresivo</option>
+                        <option>Punk</option>
+                    </optgroup>
+                </select>
+                <br><br>
+                <label for="contenidoSugestivo"> Contenido Sugestivo (Palabras altizonantes, doble sentido, frases alusivas, sexistas o de consumo de estupefacientes) </i> </label>
+                <input type="checkbox" id="contenidoSugestivo" name="contenidoSugestivo">
+                <hr>
+                <h3>Letra de la cancion</h3>
+                <textarea cols="200" rows="10" name="" id="" style="resize: none; text-align: center;">
+                </textarea>
+                <br><br>
+                <h3>Multimedia</h3>
+                <label for="audioCancion">Archivo de Audio (p.e.: audio.mp3)</label>
+                <input type="file" id="audioCancion" name="audioCancion"  accept=".mp3 , .mav,.midi,.acc,.wna">
+                <br><br>
+                <label for="VideoCancion">Archivo de Video (p.e. : video.mp4)</label>
+                <input type="file" name="VideoCancion" id="VideoCancion" accept=".mp4 , .avi , .webn , .mov , .mkv , .fiv">
+                <br><br>
+                <label for="portadaCancion">Archivo de Imagen (p.e. : portada.png)</label>
+                <input type="file" name="portadaCancion" id="portadaCancion"  accept=".jpg , .jpeg , .bmp , .png , .git , .webp , .liff , .svg">
+                <br><br><br><br>
+                <input type="submit" value="Registrar Cancion">
+
+
+            </fieldset>
+
+        </form>
+
+</body>
+</html>
