@@ -462,4 +462,91 @@ footer {
         display: none;
     }
 }
+/* Estilo para enlaces desactivados (ej: "Anterior" en la página 1) */
+#navegacion-canciones {
+    text-align: center;
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 15px;
+    font-family: 'Orbitron', sans-serif;
+}
 
+/* Estilo base para todos los elementos de la navegación (enlaces y spans) */
+#navegacion-canciones a,
+#navegacion-canciones span {
+    display: inline-block; /* Permite aplicar padding, márgenes y bordes */
+    padding: 10px 18px;
+    margin: 5px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+/* Estilo para los enlaces clicables (números de página, Anterior, Siguiente) */
+#navegacion-canciones a {
+    color: var(--texto-claro);
+    background: linear-gradient(45deg, var(--principal), var(--secundario));
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+#navegacion-canciones a:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px var(--sombra-rosa);
+    background: linear-gradient(45deg, var(--acento-calido), var(--neon-rosa));
+}
+
+/* Estilo para la página actual (resaltado, no es un enlace) */
+#navegacion-canciones .pagina-actual-nav {
+    background: var(--acento-electrico);
+    color: var(--fondo-oscuro);
+    cursor: default;
+    border: 2px solid var(--acento-electrico);
+    transform: scale(1.1);
+    box-shadow: 0 0 15px var(--sombra-azul);
+}
+
+/* Estilo para los botones desactivados (ej: "Anterior" en la página 1) */
+#navegacion-canciones .desactivado {
+    background: #555;
+    color: #999;
+    cursor: not-allowed;
+    opacity: 0.5;
+    border: 1px solid #444;
+}
+
+.desactivado {
+    color: #666;
+    cursor: not-allowed;
+}
+
+.pagina-actual-nav {
+    font-weight: bold;
+    color: var(--acento-electrico);
+    text-decoration: underline;
+}
+
+#navegacion-canciones {
+    text-align: center;
+    margin: 20px 0;
+    padding: 15px;
+    background: var(--fondo-articulo);
+    border-radius: 8px;
+}
+
+#navegacion-canciones a {
+    margin: 0 5px;
+    padding: 5px 10px;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+#navegacion-canciones a:hover {
+    background: var(--principal);
+    color: white;
+}

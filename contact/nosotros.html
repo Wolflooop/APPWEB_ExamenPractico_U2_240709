@@ -4,103 +4,535 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/x-icon" href="../Cancionero/Src/icon/img.ico">
-    <title>Cancionero -- 240709 -- Conocenos</title>
+    <title>Cancionero -- 240709 -- Conócenos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- VARIABLES DE COLOR (PALETA CYBERPUNK) --- */
+        :root {
+            /* Base de tus colores */
+            --morado-oscuro: #5b2a83;
+            --morado-medio: #6d1967;
+            --morado-claro: #8d2a73;
+            --neon-morado: #7700ff;
+            --neon-rosa: #ff0062;
+            --neon-azul: #2ad4e0;
+            --fondo-oscuro: #0f0a19;
+            
+            /* Mezcla con paletas proporcionadas */
+            --principal: #7d3cb3;
+            --secundario: #c445d4;
+            --acento-electrico: #2ad4e0;
+            --acento-calido: #ff7bac;
+            --texto-claro: #ffffff;
+            --texto-suave: rgba(255, 255, 255, 0.9);
+            --sombra-neon: 0 0 15px rgba(119, 0, 255, 0.8);
+            --sombra-rosa: 0 0 15px rgba(255, 0, 98, 0.7);
+            --sombra-azul: 0 0 15px rgba(42, 212, 224, 0.7);
+
+            /* Colores adicionales para el tema */
+            --fondo-principal: rgba(15, 10, 25, 0.95);
+            --fondo-articulo: rgba(255, 255, 255, 0.05);
+            --borde-articulo: 1px solid rgba(119, 0, 255, 0.3);
+        }
+
+        /* --- FUENTES Y TIPOGRAFÍA --- */
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, var(--fondo-oscuro) 0%, #1a1133, #2a1040, #0f0a19);
+            background-size: 400% 400%;
+            animation: slideBackground 15s ease infinite;
+            color: var(--texto-suave);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        /* Efecto de partículas de fondo */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(119, 0, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 0, 98, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(42, 212, 224, 0.1) 0%, transparent 50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        @keyframes slideBackground {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+    
+        @keyframes pulse {
+            from {
+                text-shadow: 0 0 10px var(--neon-morado), 0 0 20px var(--neon-morado);
+            }
+            to {
+                text-shadow: 0 0 15px var(--neon-morado), 0 0 30px var(--neon-morado), 0 0 40px var(--neon-morado);
+            }
+        }
+
+    
+
+        /* --- ESTILOS DE NAVEGACIÓN --- */
+        nav {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        nav div {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav a {
+            color: var(--texto-suave);
+            text-decoration: none;
+            padding: 10px 20px;
+            border: 1px solid var(--neon-azul);
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            background: rgba(42, 212, 224, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav a::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(119, 0, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        nav a:hover::before {
+            left: 100%;
+        }
+
+        nav a:hover {
+            color: var(--texto-claro);
+            background: rgba(119, 0, 255, 0.2);
+            border-color: var(--neon-morado);
+            box-shadow: 0 0 10px var(--sombra-neon);
+            transform: translateY(-2px);
+        }
+
+        /* --- ESTILOS DEL MAIN --- */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background-image: linear-gradient(to right, transparent, var(--acento-calido), transparent);
+            margin: 30px 0;
+        }
+
+        /* --- ESTILOS DE SECCIONES --- */
+        section {
+            text-align: center;
+            padding: 30px;
+            background: var(--fondo-articulo);
+            backdrop-filter: blur(8px);
+            border-radius: 15px;
+            border: var(--borde-articulo);
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            border-color: var(--neon-azul);
+        }
+
+        section h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            color: var(--acento-electrico);
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px var(--sombra-azul);
+        }
+
+        section p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        /* --- ESTILOS DEL ASIDE --- */
+        aside {
+            text-align: center;
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(119, 0, 255, 0.1), rgba(255, 0, 98, 0.1));
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 1px solid var(--neon-rosa);
+            position: relative;
+            overflow: hidden;
+        }
+
+        aside::before {
+            content: "💡";
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        aside h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-rosa);
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px var(--sombra-rosa);
+        }
+
+        /* --- ESTILOS DE ARTÍCULOS DE EQUIPO --- */
+        .team-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .team-section h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            color: var(--acento-electrico);
+            margin-bottom: 30px;
+            text-shadow: 0 0 15px var(--sombra-azul);
+            position: relative;
+            display: inline-block;
+        }
+
+        .team-section h2::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-morado), var(--neon-rosa));
+            border-radius: 2px;
+        }
+
+        article {
+            background: var(--fondo-articulo);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(119, 0, 255, 0.3);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        article::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-morado), var(--neon-rosa), var(--neon-azul));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        article:hover::before {
+            transform: scaleX(1);
+        }
+
+        article:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(119, 0, 255, 0.3);
+            border-color: var(--neon-azul);
+        }
+
+        .team-member {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .member-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--principal), var(--secundario));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--texto-claro);
+            box-shadow: 0 0 20px var(--sombra-neon);
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .member-avatar::after {
+            content: "";
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--neon-morado), var(--neon-rosa), var(--neon-azul));
+            z-index: -1;
+            opacity: 0.7;
+            animation: rotate 4s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .member-info {
+            flex: 1;
+            min-width: 250px;
+            text-align: left;
+        }
+
+        .member-info b {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--acento-electrico);
+            display: block;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px var(--sombra-azul);
+        }
+
+        .member-info p {
+            color: var(--texto-suave);
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        .member-role {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--acento-calido), var(--neon-rosa));
+            color: var(--texto-claro);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        pre {
+            color: var(--neon-azul);
+            font-size: 0.8rem;
+            margin: 20px 0;
+            text-align: center;
+            opacity: 0.6;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* --- ESTILOS DEL FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: var(--fondo-principal);
+            backdrop-filter: blur(10px);
+            border-top: 2px solid var(--neon-rosa);
+            color: var(--texto-suave);
+            font-size: 0.9rem;
+            margin-top: 50px;
+        }
+
+        footer p {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        footer i {
+            color: var(--acento-calido);
+            font-size: 1.2rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+          
+            
+            nav div {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav a {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .team-member {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .member-info {
+                text-align: center;
+            }
+            
+            main {
+                padding: 20px 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+         
+            
+            .team-section h2 {
+                font-size: 1.8rem;
+            }
+            
+            article {
+                padding: 20px;
+            }
+            
+            .member-avatar {
+                width: 100px;
+                height: 100px;
+                font-size: 2.5rem;
+            }
+        }
+    </style>
 </head>
 <body>
-    <header align="center">
         <h1>INFORMACIÓN DEL EQUIPO DE DESARROLLADORES</h1>
         <p>Tu portal completo para explorar el mundo de la música</p>
-    </header>
-    <hr>
     
-    <nav align="center">
+    <nav>
         <div>
-            <a href="../Cancionero/cancion1.html">Explorar Canciones</a> | 
-            <a href="../contact/artistas.html">Explorar Artistas</a> |
-            <a href="../contact/autores.html">Explorar Autores</a> |
-            <a href="../contact/generosMusicales.html">Géneros Musicales</a> |
-            <a href="../contact/exploreDecaed.html">Explorar Canciones por décadas</a> |
-            <a href="../contact/autores.html">Explorar Autores</a> |
-            <a href="../contact/solicitudes.html">Sugerencias para cancionero</a> |
-            <a href="../contact/conctatanos.html">Conctactanos</a> 
+            <a onclick="cargarContenido('Cancionero/cancion1.html')"><i class="fas fa-music"></i> Explorar Canciones</a> 
+            <a onclick="cargarContenido('contact/artistas.html')" ><i class="fas fa-users"></i> Explorar Artistas</a>
+            <a onclick="cargarContenido('contact/autores.html')"><i class="fas fa-pen"></i> Explorar Autores</a>
+            <a onclick="cargarContenido('contact/generosMusicales.html')"><i class="fas fa-guitar"></i> Géneros Musicales</a>
+            <a onclick="cargarContenido('contact/exploreDecaed')"><i class="fas fa-calendar"></i> Explorar por Décadas</a>
+            <a onclick="cargarContenido('contact/solicitudes.html')"><i class="fas fa-lightbulb"></i> Sugerencias</a>
+            <a onclick="cargarContenido('contact/conctatanos.html')"><i class="fas fa-envelope"></i> Contáctanos</a>
         </div>
     </nav>
-    <hr>
     
     <main>
-        <section align="center">
-            <h2>Bienvenido al Cancionero Digital</h2>
-            <p>Descubre, explora y disfruta de la música a través de nuestra completa colección de canciones, artistas, géneros musicales y mucho más. Navega por décadas, encuentra tus artistas favoritos o descubre nuevos sonidos.</p>
-            <p>¡La música nos conecta a todos!</p>
+        <section>
+            <h2><i class="fas fa-compact-disc"></i> Bienvenido al Cancionero Digital</h2>
+            <p>Descubre, explora y disfruta de la música a través de nuestra completa colección de canciones, artistas, géneros musicales y mucho más.</p>
+            <p>Navega por décadas, encuentra tus artistas favoritos o descubre nuevos sonidos.</p>
+            <p><strong>¡La música nos conecta a todos!</strong></p>
         </section>
-        <hr>
         
-        <aside align="center">
-            <h3>¿Sabías que?</h3>
+        <aside>
+            <h3><i class="fas fa-star"></i> ¿Sabías que?</h3>
             <p>Nuestro equipo está compuesto por apasionados de la música y desarrolladores con experiencia en diferentes áreas tecnológicas.</p>
         </aside>
-        <hr>
         
-        <div align="center">
-            <h2>Explora Nuestro Equipo de desarrolladores</h2>
+        <div class="team-section">
+            <h2><i class="fas fa-code"></i> Explora Nuestro Equipo de Desarrolladores</h2>
         </div>
-        <hr>
         
-        <article align="center">
-            <div>
-                <div>
-                    <i></i>
-                    <div><b>Diego Garrido Castillo</b></div>
+        <article>
+            <div class="team-member">
+                <div class="member-avatar">
+                    <i class="fas fa-user-tie"></i>
                 </div>
-                <div>
-                    <p>Desarrollador Fullstack y arquitecto e desarrollador DevOps. Experimentado en sistemas escalables. Amante del rock y rock clásico y la música electrónica e pop.</p>
+                <div class="member-info">
+                    <span class="member-role">Fullstack Developer & DevOps Architect</span>
+                    <b>Diego Garrido Castillo</b>
+                    <p>Desarrollador Fullstack y arquitecto de desarrollador DevOps. Experimentado en sistemas escalables. Amante del rock, rock clásico, música electrónica y pop. Especialista en crear soluciones innovadoras que combinan la pasión por la música con la excelencia técnica.</p>
                 </div>
             </div>
-            <pre>********************************************************************************************************</pre>
         </article>
         
-        <article align="center">
-            <div>
-                <div>
-                    <i></i>
-                    <div><b>Ana Rodríguez López</b></div>
+        <article>
+            <div class="team-member">
+                <div class="member-avatar">
+                    <i class="fas fa-user"></i>
                 </div>
-                <div>
-                    <p>Duis dis taciti eleifend purus interdum rhoncus dapibus auctor, iaculis semper magnis risus mi ac scelerisque integer, euismod lacinia pretium vel phasellus curabitur viverra. Sem convallis nisl ut a quisque morbi facilisis suscipit, pellentesque porta taciti risus in mauris habitasse, nulla odio condimentum velit cubilia montes quam.</p>
+                <div class="member-info">
+                    <span class="member-role">UI/UX Designer & Frontend Developer</span>
+                    <b>Ana Rodríguez López</b>
+                    <p>Especialista en diseño de interfaces y experiencia de usuario. Con experiencia en crear diseños intuitivos y atractivos que hacen que la exploración musical sea una experiencia única. Apasionada por la psicología del color y el diseño emocional en aplicaciones musicales.</p>
                 </div>
             </div>
-            <pre>********************************************************************************************************</pre>
         </article>
         
-        <article align="center">
-            <div>
-                <div>
-                    <i></i>
-                    <div><b>Carlos Mendoza Li</b></div>
+        <article>
+            <div class="team-member">
+                <div class="member-avatar">
+                    <i class="fas fa-user-cog"></i>
                 </div>
-                <div>
-                    <p>Duis dis taciti eleifend purus interdum rhoncus dapibus auctor, iaculis semper magnis risus mi ac scelerisque integer, euismod lacinia pretium vel phasellus curabitur viverra. Sem convallis nisl ut a quisque morbi facilisis suscipit, pellentesque porta taciti risus in mauris habitasse, nulla odio condimentum velit cubilia montes quam.</p>
+                <div class="member-info">
+                    <span class="member-role">Backend Developer & Database Specialist</span>
+                    <b>Carlos Mendoza Li</b>
+                    <p>Experto en desarrollo backend y gestión de bases de datos. Especializado en crear sistemas robustos y eficientes que manejan grandes volúmenes de datos musicales. Apasionado por la optimización de consultas y la arquitectura de microservicios.</p>
                 </div>
             </div>
-            <pre>********************************************************************************************************</pre>
         </article>
         
-        <article align="center">
-            <div>
-                <div>
-                    <i></i>
-                    <div><b>Valeria Costa Silva</b></div>
+        <article>
+            <div class="team-member">
+                <div class="member-avatar">
+                    <i class="fas fa-user-graduate"></i>
                 </div>
-                <div>
-                    <p>Duis dis taciti eleifend purus interdum rhoncus dapibus auctor, iaculis semper magnis risus mi ac scelerisque integer, euismod lacinia pretium vel phasellus curabitur viverra. Sem convallis nisl ut a quisque morbi facilisis suscipit, pellentesque porta taciti risus in mauris habitasse, nulla odio condimentum velit cubilia montes quam.</p>
+                <div class="member-info">
+                    <span class="member-role">Data Scientist & Music Analyst</span>
+                    <b>Valeria Costa Silva</b>
+                    <p>Científica de datos especializada en análisis musical y recomendaciones algorítmicas. Experta en machine learning aplicado a la clasificación de géneros y detección de patrones musicales. Apasionada por combinar la tecnología con el arte para descubrir nuevas conexiones musicales.</p>
                 </div>
             </div>
         </article>
     </main>
-    <hr>
     
     <footer>
-        <p align="center"><i class="fa fa-copyright"></i> 2025 Cancionero Digital - Todos los derechos reservados  <i class="fa fa-code"></i> | <i class="fa fa-music"></i> Desarrollado como practica Academica - APPWEB Práctica 04 <i class="fa fa-music"></i></p>
+        <p>
+            <i class="fa fa-copyright"></i> 2025 Cancionero Digital - Todos los derechos reservados  
+            <i class="fa fa-code"></i> | 
+            <i class="fa fa-music"></i> Desarrollado como práctica Académica - APPWEB Práctica 04 
+            <i class="fa fa-music"></i>
+        </p>
     </footer>
 </body>
 </html>

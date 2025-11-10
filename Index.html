@@ -35,15 +35,6 @@
             <h2>Menú Principal</h2>
             <nav>
                 <a onclick="cargarContenido('Cancionero/cancion1.html')">Canciones</a>
-                <a onclick="cargarContenido('Cancionero/cancion2.html')">Canciones</a>
-                <a onclick="cargarContenido('Cancionero/cancion3.html')">Canciones</a>
-                <a onclick="cargarContenido('Cancionero/cancion4.html')">Canciones</a>
-                <a onclick="cargarContenido('Cancionero/cancion5.html')">Canciones</a>
-                <a onclick="cargarContenido('Cancionero/cancion6.html')">Canciones</a>
-                <a onclick="cargarContenido('Cancionero/cancion7.html')">Canciones</a>
-                <a onclick="cargarContenido('Cancionero/cancion8.html')">Canciones</a>
-                <a onclick="cargarContenido('Cancionero/cancion9.html')">Canciones</a>
-                <a onclick="cargarContenido('Cancionero/cancion10.html')">Canciones</a>
                 <a onclick="cargarContenido('contact/artistas.html')" >Artistas</a>
                 <a onclick="cargarContenido('contact/exploreDecaed.html')">Décadas</a>
                 <a onclick="cargarContenido('contact/generosMusicales.html')" >Géneros Musicales</a>
@@ -77,56 +68,144 @@
 
     </div>
     </footer>
-
-    <script>
-   
-function cargarContenido(pagina) {
+<script>
+    function cargarContenido(pagina) {
     const contenedor = document.getElementById('contenido-dinamico');
     
-    contenedor.innerHTML = '<p style="text-align: center;">Cargando...</p>';
+    // 1. Mostrar un indicador de carga
+    contenedor.innerHTML = '<p style="text-align: center; font-size: 1.2em;">Cargando...</p>';
 
     fetch(pagina)
         .then(response => {
             if (!response.ok) {
-                throw new Error(`Error HTTP: ${response.status}`);
+                throw new Error(`Error HTTP: ${response.status} - No se pudo cargar el archivo "${pagina}". Verifica la ruta.`);
             }
             return response.text();
         })
         .then(html => {
-            // 2. Crear un contenedor temporal para analizar el HTML
-            const tempDiv = document.createElement('div');
-            tempDiv.innerHTML = html;
+            // 2. Insertar el contenido directamente
+            contenedor.innerHTML = html;
 
-            // 3. Encontrar todos los scripts en el HTML cargado
-            const scripts = tempDiv.querySelectorAll('script');
+            // 3. Buscar el contenedor de navegación
+            const navPlaceholder = document.getElementById('navegacion-canciones');
+            
+            if (navPlaceholder) {
+                // 4. Extraer el número de la canción actual
+                const match = pagina.match(/cancion(\d+)\.html/);
+                const currentPageNum = match ? parseInt(match[1]) : 1;
+                const totalPages = 10; // Define el número total de páginas
 
-            // 4. Ejecutar cada script encontrado
-            scripts.forEach(script => {
-                const newScript = document.createElement('script');
-                if (script.src) {
-                    // Si es un script externo, copiamos el src
-                    newScript.src = script.src;
-                } else {
-                    // Si es un script inline, copiamos su contenido
-                    newScript.textContent = script.textContent;
+                let navHTML = '';
+
+                // --- Lógica de paginación abreviada ---
+                const maxVisiblePages = 5;
+                let startPage = Math.max(1, currentPageNum - Math.floor(maxVisiblePages / 2));
+                let endPage = startPage + maxVisiblePages - 1;
+
+                // Ajustar el rango si estamos cerca del final
+                if (endPage > totalPages) {
+                    endPage = totalPages;
+                    startPage = Math.max(1, endPage - maxVisiblePages + 1);
                 }
-                // Añadimos el script al body para que se ejecute
-                document.body.appendChild(newScript);
-            });
 
-            // 5. Remover los scripts del contenido que se va a mostrar
-            // para que no aparezcan como texto en el contenedor.
-            scripts.forEach(script => script.remove());
+                // Botón "Anterior"
+                if (currentPageNum > 1) {
+                    const prevPage = currentPageNum - 1;
+                    navHTML += `<a href="#" onclick="cargarContenido('Cancionero/cancion${prevPage}.html'); return false;">« Anterior</a> `;
+                } else {
+                    navHTML += `<span class="desactivado">« Anterior</span> `;
+                }
 
-            // 6. Insertar el contenido (ya sin scripts) en el contenedor principal
-            contenedor.innerHTML = tempDiv.innerHTML;
+                // Enlace a la primera página y puntos suspensivos
+                if (startPage > 1) {
+                    navHTML += `<a href="#" onclick="cargarContenido('Cancionero/cancion1.html'); return false;">1</a> `;
+                    if (startPage > 2) {
+                        navHTML += `... `;
+                    }
+                }
+                
+                // Enlaces numerados del rango visible
+                for (let i = startPage; i <= endPage; i++) {
+                    if (i === currentPageNum) {
+                        navHTML += `<span class="pagina-actual-nav">${i}</span> `;
+                    } else {
+                        navHTML += `<a href="#" onclick="cargarContenido('Cancionero/cancion${i}.html'); return false;">${i}</a> `;
+                    }
+                }
+
+                // Puntos suspensivos y enlace a la última página
+                if (endPage < totalPages) {
+                    if (endPage < totalPages - 1) {
+                        navHTML += `... `;
+                    }
+                    navHTML += `<a href="#" onclick="cargarContenido('Cancionero/cancion${totalPages}.html'); return false;">${totalPages}</a> `;
+                }
+
+                // Botón "Siguiente"
+                if (currentPageNum < totalPages) {
+                    const nextPage = currentPageNum + 1;
+                    navHTML += ` <a href="#" onclick="cargarContenido('Cancionero/cancion${nextPage}.html'); return false;">Siguiente »</a>`;
+                } else {
+                    navHTML += ` <span class="desactivado">Siguiente »</span>`;
+                }
+
+                // 5. Inyectar el HTML de navegación
+                navPlaceholder.innerHTML = navHTML;
+            }
+            
+            // 6. Resaltar el enlace activo
+            resaltarEnlaceActivo(pagina);
+            
+            // 7. Cerrar menú móvil si existe
+            const menuToggle = document.getElementById('menu-toggle');
+            if (menuToggle) {
+                menuToggle.checked = false;
+            }
+
         })
         .catch(error => {
             console.error('Error al cargar el contenido:', error);
-            contenedor.innerHTML = `<h2>Error al cargar la página solicitada.</h2><p>${error.message}</p>`;
+            contenedor.innerHTML = `
+                <div style="text-align: center; padding: 2rem;">
+                    <h2>Error al cargar la página</h2>
+                    <p>${error.message}</p>
+                    <button onclick="cargarContenido('Cancionero/cancion1.html')" 
+                            style="padding: 10px 20px; margin-top: 1rem; cursor: pointer;">
+                        Volver a la primera canción
+                    </button>
+                </div>
+            `;
         });
 }
-    </script>
+
+function resaltarEnlaceActivo(urlPagina) {
+    // Remover la clase activo de todos los enlaces
+    const todosLosEnlaces = document.querySelectorAll('.menu_lateral a, .menu_inferior a');
+    todosLosEnlaces.forEach(enlace => enlace.classList.remove('activo'));
+    
+    // Buscar y activar el enlace correspondiente
+    const enlaceActivo = document.querySelector(`a[onclick*="${urlPagina}"]`);
+    if (enlaceActivo) {
+        enlaceActivo.classList.add('activo');
+    } else {
+        // Si no encuentra por el atributo onclick, buscar por href
+        const nombreArchivo = urlPagina.split('/').pop();
+        const enlacePorHref = document.querySelector(`a[href*="${nombreArchivo}"]`);
+        if (enlacePorHref) {
+            enlacePorHref.classList.add('activo');
+        }
+    }
+}
+
+// Función para cargar la primera canción al iniciar
+document.addEventListener('DOMContentLoaded', function() {
+    // Verificar si estamos en una página que necesita cargar contenido inicial
+    const contenedor = document.getElementById('contenido-dinamico');
+    if (contenedor && window.location.pathname.includes('index.html')) {
+        cargarContenido('Cancionero/cancion1.html');
+    }
+});
+</script>
 </body>
 </html>
 

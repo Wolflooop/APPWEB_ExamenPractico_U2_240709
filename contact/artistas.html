@@ -6,37 +6,390 @@
     <link rel="icon" type="image/x-icon" href="../Cancionero/Src/icon/img.ico">
     <title>Cancionero -- 240709-- Listado de Artistas</title>
     <link rel="stylesheet" href="../stylemainlet.css"> 
+    
+    <style>
+        :root {
+            /* Base de tus colores */
+            --morado-oscuro: #5b2a83;
+            --morado-medio: #6d1967;
+            --morado-claro: #8d2a73;
+            --neon-morado: #7700ff;
+            --neon-rosa: #ff0062;
+            --neon-azul: #2ad4e0;
+            --fondo-oscuro: rgba(15, 10, 25, 0.85);
+            
+            /* Mezcla con paletas proporcionadas */
+            --principal: #7d3cb3;
+            --secundario: #c445d4;
+            --acento-electrico: #2ad4e0;
+            --acento-calido: #ff7bac;
+            --texto-claro: #ffffff;
+            --texto-suave: rgba(255, 255, 255, 0.9);
+            --sombra-neon: 0 0 10px rgba(119, 0, 255, 0.7);
+            --sombra-rosa: 0 0 10px rgba(255, 0, 98, 0.5);
+        }
+
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a0033, #220044, #1a0033);
+            background-attachment: fixed;
+            color: var(--texto-claro);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Efecto de partículas de fondo */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(119, 0, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 0, 98, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(42, 212, 224, 0.1) 0%, transparent 50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Encabezado */
+        h2 {
+            text-align: center;
+            margin: 30px 0;
+            font-size: 2.5rem;
+            color: var(--texto-claro);
+            text-shadow: 0 0 15px var(--neon-morado), 0 0 25px var(--neon-morado);
+            letter-spacing: 2px;
+            animation: pulse 3s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from {
+                text-shadow: 0 0 10px var(--neon-morado), 0 0 20px var(--neon-morado);
+            }
+            to {
+                text-shadow: 0 0 15px var(--neon-morado), 0 0 30px var(--neon-morado), 0 0 40px var(--neon-morado);
+            }
+        }
+
+        /* Menú de navegación de letras */
+        .menu-letras {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 20px 0 30px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .menu-letras a {
+            color: var(--texto-suave);
+            text-decoration: none;
+            margin: 5px 10px;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .menu-letras a::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--acento-electrico);
+            transition: width 0.3s ease;
+        }
+
+        .menu-letras a:hover {
+            color: var(--acento-electrico);
+            text-shadow: 0 0 5px var(--acento-electrico);
+        }
+
+        .menu-letras a:hover::after {
+            width: 100%;
+        }
+
+        .menu-letras a.active {
+            color: var(--neon-rosa);
+            text-shadow: 0 0 8px var(--neon-rosa);
+            background: rgba(255, 0, 98, 0.1);
+        }
+
+        /* Tabla de artistas y canciones */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        th {
+            background: linear-gradient(90deg, var(--morado-oscuro), var(--morado-medio));
+            color: var(--texto-claro);
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            vertical-align: top;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr[id] {
+            transition: all 0.3s ease;
+        }
+
+        tr[id]:hover {
+            background: rgba(119, 0, 255, 0.1);
+        }
+
+        /* Columna de índice de letras */
+        tr[id] td:first-child {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--neon-morado);
+            text-shadow: 0 0 10px var(--neon-morado);
+            background: rgba(119, 0, 255, 0.05);
+        }
+
+        /* Listas de artistas y canciones */
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        li {
+            margin: 8px 0;
+            padding: 5px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        li:last-child {
+            border-bottom: none;
+        }
+
+        /* Enlaces de canciones */
+        a {
+            color: var(--acento-electrico);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        a:hover {
+            color: var(--neon-rosa);
+            text-shadow: 0 0 5px var(--neon-rosa);
+            transform: translateX(5px);
+        }
+
+        /* Botón de volver arriba */
+        .volver-arriba {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--morado-medio), var(--morado-oscuro));
+            color: var(--texto-claro);
+            border: none;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            display: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+
+        .volver-arriba:hover {
+            background: linear-gradient(135deg, var(--morado-oscuro), var(--morado-medio));
+            box-shadow: 0 0 15px var(--neon-morado);
+            transform: translateY(-5px);
+        }
+
+        /* Efectos de resaltado para artistas seleccionados */
+        .artista-seleccionado {
+            color: var(--neon-rosa) !important;
+            font-weight: bold;
+            text-shadow: 0 0 5px var(--neon-rosa);
+        }
+
+        /* Contenedor de canciones */
+        .canciones {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .canciones.mostrar {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Diseño responsivo */
+        @media (max-width: 768px) {
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .menu-letras {
+                font-size: 0.9rem;
+            }
+            
+            .menu-letras a {
+                margin: 3px 5px;
+                padding: 3px 6px;
+            }
+            
+            table {
+                font-size: 0.9rem;
+            }
+            
+            th, td {
+                padding: 10px;
+            }
+            
+            tr[id] td:first-child {
+                font-size: 1.5rem;
+            }
+            
+            .volver-arriba {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            th, td {
+                padding: 8px;
+                min-width: 100px;
+            }
+        }
+
+        /* Efectos de brillo para enlaces activos */
+        a b {
+            position: relative;
+        }
+
+        a b::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--neon-morado), var(--neon-rosa));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        a:hover b::after {
+            transform: scaleX(1);
+        }
+
+        /* Efecto de onda al hacer clic */
+        @keyframes ripple {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: scale(0);
+            animation: ripple 0.6s ease-out;
+            pointer-events: none;
+        }
+    </style>
 </head>
 <body>
     <h2>LISTADO DE CANCIONES POR ARTISTA</h2>
 
     <nav class="menu-letras">
-        <a href="#A">A</a> | 
-        <a href="#B">B</a> |
-        <a href="#C">C</a> |
-        <a href="#D">D</a> |
-        <a href="#E">E</a> |
-        <a href="#F">F</a> |
-        <a href="#G">G</a> |
-        <a href="#H">H</a> |
-        <a href="#I">I</a> |
-        <a href="#J">J</a> |
-        <a href="#K">K</a> |
-        <a href="#L">L</a> |
-        <a href="#M">M</a> |
-        <a href="#N">N</a> |
-        <a href="#O">O</a> |
-        <a href="#P">P</a> | 
-        <a href="#Q">Q</a> |
-        <a href="#R">R</a> |
-        <a href="#S">S</a> |
-        <a href="#T">T</a> |
-        <a href="#U">U</a> |
-        <a href="#V">V</a> |
-        <a href="#W">W</a> |
-        <a href="#X">X</a> |
-        <a href="#Y">Y</a> |
-        <a href="#Z">Z</a> |
+        <a href="#A">A</a> 
+        <a href="#B">B</a> 
+        <a href="#C">C</a> 
+        <a href="#D">D</a> 
+        <a href="#E">E</a> 
+        <a href="#F">F</a> 
+        <a href="#G">G</a> 
+        <a href="#H">H</a> 
+        <a href="#I">I</a> 
+        <a href="#J">J</a> 
+        <a href="#K">K</a> 
+        <a href="#L">L</a> 
+        <a href="#M">M</a> 
+        <a href="#N">N</a> 
+        <a href="#O">O</a> 
+        <a href="#P">P</a>  
+        <a href="#Q">Q</a> 
+        <a href="#R">R</a> 
+        <a href="#S">S</a> 
+        <a href="#T">T</a> 
+        <a href="#U">U</a> 
+        <a href="#V">V</a> 
+        <a href="#W">W</a> 
+        <a href="#X">X</a> 
+        <a href="#Y">Y</a> 
+        <a href="#Z">Z</a> 
         <a href="#0-9">0-9</a>
     </nav>
 

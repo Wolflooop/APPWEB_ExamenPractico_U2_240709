@@ -4,7 +4,292 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=2.0">
     <title>Cancionero --  -- 240709 ---- Take Me To The Beach (feat. Ado)  -- -- Imagine Dragons </title>
-        <link rel="icon" href="Src/icon/img.ico" type="image/x-icon">
+    <link rel="icon" href="Src/icon/img.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Base de tus colores */
+            --morado-oscuro: #5b2a83;
+            --morado-medio: #6d1967;
+            --morado-claro: #8d2a73;
+            --neon-morado: #7700ff;
+            --neon-rosa: #ff0062;
+            --neon-azul: #2ad4e0;
+            --fondo-oscuro: #0f0a19;
+            
+            /* Mezcla con paletas proporcionadas */
+            --principal: #7d3cb3;
+            --secundario: #c445d4;
+            --acento-electrico: #2ad4e0;
+            --acento-calido: #ff7bac;
+            --texto-claro: #ffffff;
+            --texto-suave: rgba(255, 255, 255, 0.85);
+            --sombra-neon: 0 0 15px rgba(119, 0, 255, 0.8);
+            --sombra-rosa: 0 0 15px rgba(255, 0, 98, 0.7);
+            --sombra-azul: 0 0 15px rgba(42, 212, 224, 0.7);
+        }
+
+        /* --- ANIMACIONES CLAVE --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px var(--neon-morado); }
+            50% { box-shadow: 0 0 30px var(--neon-rosa), 0 0 40px var(--neon-morado); }
+        }
+
+        @keyframes slideBackground {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* --- ESTILOS GENERALES Y TIPOGRAFÍA --- */
+        body {
+            background-color: var(--fondo-oscuro);
+            background: linear-gradient(-45deg, #0f0a19, #1a1133, #2a1040, #0f0a19);
+            background-size: 400% 400%;
+            animation: slideBackground 15s ease infinite;
+            color: var(--texto-suave);
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h2, h3, h4 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--texto-claro);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            font-size: 2.5em;
+            font-weight: 900;
+            text-shadow: 0 0 10px var(--neon-azul), 0 0 20px var(--neon-morado);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        h3 {
+            font-size: 1.8em;
+            font-weight: 700;
+            text-align: center;
+            margin-top: 50px;
+            padding-bottom: 15px;
+            position: relative;
+        }
+
+        h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--acento-electrico), transparent);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        h4 {
+            font-size: 1.1em;
+            font-weight: 400;
+            color: var(--texto-suave);
+            text-shadow: 0 0 5px var(--principal);
+        }
+
+        hr {
+            border: 0;
+            height: 2px;
+            background-image: linear-gradient(to right, transparent, var(--acento-calido), transparent);
+            margin: 25px 0;
+        }
+
+        /* --- CONTENEDOR PRINCIPAL DE LA CANCIÓN --- */
+        body > div:first-child {
+            background: linear-gradient(145deg, rgba(93, 42, 131, 0.6), rgba(109, 25, 103, 0.6));
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--sombra-neon);
+            max-width: 500px;
+            margin: 0 auto 50px auto;
+            text-align: center;
+            border: 1px solid var(--secundario);
+            position: relative;
+            animation: fadeInUp 0.8s ease-out;
+            overflow: hidden;
+        }
+        
+        body > div:first-child::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--neon-azul), var(--neon-rosa), var(--neon-morado), var(--neon-azul));
+            border-radius: 20px;
+            z-index: -1;
+            animation: glow 3s linear infinite;
+            opacity: 0.7;
+        }
+
+        body > div:first-child img {
+            border-radius: 15px;
+            border: 4px solid var(--neon-azul);
+            box-shadow: var(--sombra-azul);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        body > div:first-child img:hover {
+            transform: scale(1.08) rotate(2deg);
+            box-shadow: 0 0 30px var(--neon-azul);
+        }
+
+        /* --- LETRA DE LA CANCIÓN --- */
+        body > div:nth-child(2) {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+            border-radius: 15px;
+            border-left: 5px solid var(--acento-electrico);
+            box-shadow: 0 0 15px rgba(42, 212, 224, 0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        body > div:nth-child(2) p {
+            font-size: 1.1em;
+            text-shadow: 0 0 3px rgba(255, 255, 255, 0.3);
+        }
+        
+        /* --- AUDIO Y VIDEO --- */
+        audio, video {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 15px;
+            box-shadow: var(--sombra-rosa);
+            outline: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        audio:hover, video:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 25px var(--neon-rosa);
+        }
+
+        audio::-webkit-media-controls-panel, video::-webkit-media-controls-panel {
+            background-color: rgba(93, 42, 131, 0.8);
+        }
+
+        /* --- TABLA DE ESTADÍSTICAS --- */
+        table {
+            width: 90%;
+            max-width: 800px;
+            border-collapse: collapse;
+            margin: 40px auto;
+            background: rgba(93, 42, 131, 0.4);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 25px rgba(119, 0, 255, 0.5);
+            border-radius: 15px;
+            overflow: hidden;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        td {
+            padding: 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--texto-suave);
+            vertical-align: middle;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        tr:last-child td { border-bottom: none; }
+        tr:nth-child(even) { background-color: rgba(0, 0, 0, 0.2); }
+        
+        tr:hover td {
+            background-color: rgba(255, 0, 98, 0.1);
+            transform: scale(1.02);
+        }
+
+        td img {
+            vertical-align: middle;
+            margin-right: 15px;
+            transition: transform 0.3s ease;
+        }
+        
+        tr:hover td img {
+            transform: rotate(10deg) scale(1.2);
+            filter: drop-shadow(0 0 5px var(--neon-azul));
+        }
+
+        /* --- NAVEGACIÓN INFERIOR --- */
+        body > div:last-child {
+            text-align: center;
+            margin-top: 50px;
+            padding-bottom: 30px;
+        }
+
+        body > div:last-child a {
+            color: var(--texto-claro);
+            background: linear-gradient(45deg, var(--principal), var(--secundario));
+            padding: 12px 22px;
+            margin: 5px;
+            border-radius: 30px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        body > div:last-child a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+
+        body > div:last-child a:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px var(--sombra-rosa);
+            background: linear-gradient(45deg, var(--acento-calido), var(--neon-rosa));
+        }
+
+        body > div:last-child a:hover::before {
+            left: 100%;
+        }
+    </style>
 </head>
 <body>
     <div align="center" style="background-color: rgba(79, 30, 202, 0.8);">
@@ -18,67 +303,68 @@
 
 <div  align="center" >
     <h3>LETRA DE LA CANCIÓN:</h3>
-    People-pleasin' planet<br>
-    Got a million people sayin' how to plan it<br>
-    I can no longer stand it<br>
-    Gonna spend my days tellin' them to can it<br>
-    Each and to their own<br>
-    Got a salesman ringin' my phone<br>
-    Tell me where to go<br>
-    No, I don't wanna hear the down low<br>
-    I owe, oh-oh-oh<br>
-    Nothin', not a penny, never wanna hear you preach<br>
-    No, oh-oh-oh<br>
-    (Take-take-take-take)<br>
-    Take me to the beach (ah-ah-ah)<br>
-    You could have the mountains (ah-ah-ah)<br>
-    You take the snow (ah-ah-ah)<br>
-    It's way too cold<br>
-    My heart is cold enough (ah-ah-ah)<br>
-    Push comes to shove (ah-ah-ah)<br>
-    You could have the mountains (ah-ah-ah)<br>
-    I'll take the beach<br>
-    Ah, 聞く耳断つ<br>
-    奴が大層な胸を張る<br>
-    また構わずやる<br>
-    「望まない」から舌を打つ地<br>
-    (チッ) え? Ah<br>
-    神か仏か? ヒト気取りか?<br>
-    頭の中 leave me alone<br>
-    誰になればいいの?<br>
-    Take your hands off<br>
-    I owe, oh-oh-oh<br>
-    吐き出す前に口をとじろ<br>
-    No, oh-oh-oh<br>
-    Take me to the beach (ah-ah-ah)<br>
-    You could have the mountains (ah-ah-ah)<br>
-    You take the snow (ah-ah-ah)<br>
-    It's way too cold<br>
-    My heart is cold enough (ah-ah-ah)<br>
-    Push comes to shove (ah-ah-ah)<br>
-    You could have the mountains (ah-ah-ah)<br>
-    I'll take the beach<br>
-    I'm better off alone (better off alone)<br>
-    Like a rollin' stone (like a rollin' stone)<br>
-    Turnin' off my phone (off my phone)<br>
-    No one bringin' me down, down, down, down<br>
-    Just give me some space (just give me some space)<br>
-    That Sun in my face (Sun in my face)<br>
-    And the days go on, and on, and on, and on<br>
-    (T-A-K-E, take me to the)<br>
-    Beach (ayy) (ah-ah-ah)<br>
-    You could have the mountains (have the mountains) (ah-ah-ah)<br>
-    You take the snow (ah-ah-ah)<br>
-    It's way too cold (it's way too cold)<br>
-    My heart is cold enough (aow) (ah-ah-ah)<br>
-    Push comes to shove (ah-ah-ah)<br>
-    You could have the mountains (ah-ah-ah)<br>
-    I'll take the beach (I'll take the, I'll take the, I'll take the) (take me to the)<br>
-    I don't have no friends, そう何も<br>
-    Got me till the end, 最後まで<br>
-    I don't have no friends, そう誰も<br>
-    Got me till the end, 最後まで<br>
-    Take me to the beach!<br>
+    <p>
+        People-pleasin' planet<br>
+        Got a million people sayin' how to plan it<br>
+        I can no longer stand it<br>
+        Gonna spend my days tellin' them to can it<br>
+        Each and to their own<br>
+        Got a salesman ringin' my phone<br>
+        Tell me where to go<br>
+        No, I don't wanna hear you down low<br>
+        I owe, oh-oh-oh<br>
+        Nothin', not a penny, never wanna hear you preach<br>
+        No, oh-oh-oh<br>
+        (Take-take-take-take)<br>
+        Take me to the beach (ah-ah-ah)<br>
+        You could have the mountains (ah-ah-ah)<br>
+        You take the snow (ah-ah-ah)<br>
+        It's way too cold<br>
+        My heart is cold enough (ah-ah-ah)<br>
+        Push comes to shove (ah-ah-ah)<br>
+        You could have the mountains (ah-ah-ah)<br>
+        I'll take the beach<br>
+        Ah, 聞く耳断つ<br>
+        奴が大層な胸を張る<br>
+        また構わずやる<br>
+        「望まない」から舌を打つ地<br>
+        (チッ) え? Ah<br>
+        神か仏か? ヒト気取りか?<br>
+        頭の中 leave me alone<br>
+        誰になればいいの?<br>
+        Take your hands off<br>
+        I owe, oh-oh-oh<br>
+        吐き出す前に口をとじろ<br>
+        No, oh-oh-oh<br>
+        Take me to the beach (ah-ah-ah)<br>
+        You could have the mountains (have the mountains) (ah-ah-ah)<br>
+        You take the snow (ah-ah-ah)<br>
+        It's way too cold (it's way too cold)<br>
+        My heart is cold enough (aow) (ah-ah-ah)<br>
+        Push comes to shove (ah-ah-ah)<br>
+        You could have the mountains (ah-ah-ah)<br>
+        I'll take the beach<br>
+        I'm better off alone (better off alone)<br>
+        Like a rollin' stone (like a rollin' stone)<br>
+        Turnin' off my phone (off my phone)<br>
+        No one bringin' me down, down, down, down<br>
+        Just give me some space (just give me some space)<br>
+        That Sun in my face (Sun in my face)<br>
+        And the days go on, and on, and on, and on<br>
+        (T-A-K-E, take me to the)<br>
+        Beach (ayy) (ah-ah-ah)<br>
+        You could have the mountains (have the mountains) (ah-ah-ah)<br>
+        You take the snow (ah-ah-ah)<br>
+        It's way too cold (it's way too cold)<br>
+        My heart is cold enough (aow) (ah-ah-ah)<br>
+        Push comes to shove (ah-ah-ah)<br>
+        You could have the mountains (ah-ah-ah)<br>
+        I'll take the beach (I'll take the, I'll take the, I'll take the) (take me to the)<br>
+        I don't have no friends, そう何も<br>
+        Got me till the end, 最後まで<br>
+        I don't have no friends, そう誰も<br>
+        Got me till the end, 最後まで<br>
+        Take me to the beach!<br>
  </div  >
  <br>
   <h3  align="center">AUDIO</h3>
@@ -121,7 +407,7 @@
         <td colspan="2" align="center"> No Disponible en esta plataforma </td>
     </tr>
     <tr>
-        <td><img src="https://ia803106.us.archive.org/23/items/src_20251106/deezer.ico" onerror="this.src='Src/icon/deezer.ico'" align="middle" title="Deezer" width="32" height="32">
+        <td><img src="https://ia903106.us.archive.org/23/items/src_20251106/deezer.ico" onerror="this.src='Src/icon/deezer.ico'" align="middle" title="Deezer" width="32" height="32">
         <td colspan="2" align="center"> No Disponible en esta plataforma </td>
     </tr>
    </table>
@@ -133,17 +419,7 @@
             <!-- La navegación se generará automáticamente con JavaScript -->
         </div>
     </div>
+    <div id="navegacion-canciones"></div>
 
-<a href="">1</a>  -
-<a href="">2</a>  -
-<a href="">3</a>  -
-<a href="">4</a>  -
-<a href="">5</a>  -
-<a href="">6</a>  -
-<a href="">7</a>  -
-<a href="">8</a>  -
-<a href="">9</a>  -
-<a href="">10</a> -
-<a href="">Siguiente</a>
 </body>
 </html>

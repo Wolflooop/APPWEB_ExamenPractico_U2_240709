@@ -4,18 +4,272 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/x-icon" href="../Cancionero/Src/icon/img.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <title>Cancionero - 240709 - Géneros Musicales</title>
+    <style>
+        :root {
+            --morado-oscuro: #5b2a83;
+            --morado-medio: #6d1967;
+            --morado-claro: #8d2a73;
+            --neon-morado: #7700ff;
+            --neon-rosa: #ff0062;
+            --neon-azul: #2ad4e0;
+            --fondo-oscuro: #0f0a19;
+            --principal: #7d3cb3;
+            --secundario: #c445d4;
+            --acento-electrico: #2ad4e0;
+            --acento-calido: #ff7bac;
+            --texto-claro: #ffffff;
+            --texto-suave: rgba(255, 255, 255, 0.9);
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, var(--fondo-oscuro) 0%, #1a1133, #2a1040, #0f0a19);
+            background-size: 400% 400%;
+            color: var(--texto-suave);
+            line-height: 1.7;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            text-align: center;
+            font-size: 2.5rem;
+            margin: 20px 0;
+            color: var(--texto-claro);
+            text-shadow: 0 0 15px rgba(119, 0, 255, 0.8);
+            letter-spacing: 2px;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background-image: linear-gradient(to right, transparent, var(--acento-calido), transparent);
+            margin: 30px 0;
+        }
+
+        /* NAVEGACIÓN MULTINIVEL */
+        .navbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(15, 10, 25, 0.95);
+            border-radius: 15px;
+            border: 1px solid var(--neon-morado);
+        }
+
+        .nav-item {
+            position: relative;
+            background: linear-gradient(45deg, var(--principal), var(--secundario));
+            border-radius: 8px;
+            min-width: 200px;
+        }
+
+        .nav-link {
+            color: var(--texto-claro);
+            font-size: 16px;
+            font-weight: bold;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px 8px 0 0;
+        }
+
+        .nav-link i {
+            transition: transform 0.3s ease;
+        }
+
+        .nav-item:hover .nav-link i {
+            transform: rotate(180deg);
+        }
+
+        .subnav {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: rgba(15, 10, 25, 0.95);
+            border-radius: 0 0 8px 8px;
+            border: 1px solid var(--neon-morado);
+            border-top: none;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 100;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .nav-item:hover .subnav {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .subnav a {
+            display: block;
+            color: var(--texto-suave);
+            text-decoration: none;
+            padding: 10px 20px;
+            font-size: 14px;
+            border-left: 3px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .subnav a:hover {
+            background-color: rgba(42, 212, 224, 0.1);
+            color: var(--texto-claro);
+            border-left-color: var(--acento-electrico);
+        }
+
+        /* CONTENIDO */
+        article {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(8px);
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(119, 0, 255, 0.3);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--acento-electrico);
+            border-bottom: 2px solid var(--acento-electrico);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(42, 212, 224, 0.7);
+        }
+
+        p {
+            color: var(--texto-suave);
+            margin-bottom: 15px;
+        }
+
+        /* ASIDE */
+        aside {
+            background: rgba(15, 10, 25, 0.95);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--neon-morado);
+            margin-bottom: 20px;
+        }
+
+        aside h3 {
+            color: var(--acento-electrico);
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 15px;
+        }
+
+        aside ul {
+            list-style: none;
+        }
+
+        aside li {
+            margin-bottom: 8px;
+        }
+
+        aside a {
+            color: var(--texto-suave);
+            text-decoration: none;
+            display: block;
+            padding: 5px 10px;
+        }
+
+        aside a:hover {
+            color: var(--acento-electrico);
+            background: rgba(42, 212, 224, 0.1);
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 25px;
+            background: rgba(15, 10, 25, 0.95);
+            border-radius: 12px;
+            border-top: 2px solid var(--neon-rosa);
+            color: var(--texto-suave);
+            font-size: 0.9rem;
+        }
+
+        footer i {
+            color: var(--acento-calido);
+        }
+
+       
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            .navbar {
+                flex-direction: column;
+            }
+            .nav-item {
+                min-width: 100%;
+            }
+            .subnav {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+            }
+            .nav-item.active .subnav {
+                max-height: 300px;
+            }
+            article {
+                padding: 15px;
+            }
+        }
+    </style>
 </head>
 <body>
     <main>
-
-            <h1>LISTADO DE CANCIONES POR GÉNERO MUSICAL</h1>
-      
+        <h1>LISTADO DE CANCIONES POR GÉNERO MUSICAL</h1>
         <hr>
+ 
         
+        <!-- NAVEGACIÓN MULTINIVEL -->
         <nav class="navbar">
-            <div class="subnav">
-                <p class="subnavbtn">Géneros Principales <i class="fa fa-caret-down"></i>
+            <div class="nav-item">
+                <div class="nav-link">Géneros Principales <i class="fa fa-caret-down"></i></div>
+                <div class="subnav">
                     <a href="#clasica">Clásica</a>
                     <a href="#electronica">Electrónica</a>
                     <a href="#hiphop">Hip-Hop</a>
@@ -25,318 +279,149 @@
                     <a href="#pop">Pop</a>
                     <a href="#regional">Regional</a>
                     <a href="#rock">Rock</a>
-                </p>
+                </div>
             </div>
             
-            <div class="subnav">
-                <p class="subnavbtn">Música Latina <i class="fa fa-caret-down"></i>
+            <div class="nav-item">
+                <div class="nav-link">Música Latina <i class="fa fa-caret-down"></i></div>
+                <div class="subnav">
                     <a href="#bachata">Bachata</a>
                     <a href="#cumbia">Cumbia</a>
                     <a href="#reggaeton">Reggaeton</a>
                     <a href="#salsa">Salsa</a>
                     <a href="#merengue">Merengue</a>
                     <a href="#tango">Tango</a>
-                </p>
+                </div>
             </div>
             
-            <div class="subnav">
-                <p class="subnavbtn">Regional Mexicana <i class="fa fa-caret-down"></i>
+            <div class="nav-item">
+                <div class="nav-link">Regional Mexicana <i class="fa fa-caret-down"></i></div>
+                <div class="subnav">
                     <a href="#banda">Banda</a>
                     <a href="#nortena">Norteña</a>
                     <a href="#ranchera">Ranchera</a>
                     <a href="#mariachi">Mariachi</a>
                     <a href="#corrido">Corrido</a>
-                </p>
+                </div>
             </div>
             
-            <div class="subnav">
-                <p class="subnavbtn">Rock <i class="fa fa-caret-down"></i>
+            <div class="nav-item">
+                <div class="nav-link">Rock <i class="fa fa-caret-down"></i></div>
+                <div class="subnav">
                     <a href="#rock-clasico">Rock Clásico</a>
                     <a href="#rock-alternativo">Rock Alternativo</a>
                     <a href="#hard-rock">Hard Rock</a>
                     <a href="#punk">Punk</a>
                     <a href="#grunge">Grunge</a>
-                </p>
+                </div>
             </div>
         </nav>
+        
         <hr>
+        
         <section id="clasica">
             <article>
                 <h2 align="center">Clásica</h2>
                 <hr>
                 <p>La música clásica es un género que abarca composiciones de los períodos Barroco, Clásico, Romántico y Contemporáneo. Incluye obras de compositores como Bach, Mozart, Beethoven y muchos otros maestros de la música occidental.</p>
                 <p>Características principales: orquestación compleja, estructura formal, énfasis en la melodía y armonía, y generalmente interpretada por orquestas sinfónicas o conjuntos de cámara.</p>
-                <p>La música clásica se caracteriza por su riqueza armónica y su estructura formal, que incluye formas como la sonata, la sinfonía y el concierto. A lo largo de la historia, ha evolucionado desde el canto gregoriano hasta las complejas obras del siglo XX, pasando por el Renacimiento, el Barroco, el Clasicismo y el Romanticismo.</p>
-                <p>Compositores emblemáticos: Johann Sebastian Bach (Barroco), Wolfgang Amadeus Mozart (Clasicismo), Ludwig van Beethoven (transición Clasicismo-Romanticismo), Piotr Ilich Chaikovski (Romanticismo), Igor Stravinsky (Siglo XX). Cada período tiene características distintivas en cuanto a instrumentación, formas musicales y expresión emocional.</p>
+                <p>Compositores emblemáticos: Johann Sebastian Bach (Barroco), Wolfgang Amadeus Mozart (Clasicismo), Ludwig van Beethoven (transición Clasicismo-Romanticismo), Piotr Ilich Chaikovski (Romanticismo), Igor Stravinsky (Siglo XX).</p>
             </article>
         </section>
         <hr>
+        
         <section id="electronica">
             <article>
                 <h2 align="center">Electrónica</h2>
                 <hr>
                 <p>La música electrónica es un género que utiliza instrumentos electrónicos y tecnología digital para crear sonidos únicos. Desde el house hasta el techno, la música electrónica ha revolucionado la forma en que experimentamos el ritmo y la melodía.</p>
                 <p>Subgéneros populares: House, Techno, Trance, Dubstep, Drum and Bass, Ambient, y muchos más.</p>
-                <p>El desarrollo de la música electrónica comenzó a finales del siglo XIX con inventos como el telharmonium, pero fue en los años 70 cuando explotó comercialmente con el auge del sintetizador. La música electrónica se caracteriza por el uso de sintetizadores, cajas de ritmos, secuenciadores y software de producción musical.</p>
-                <p>La cultura rave de los años 80 y 90 fue fundamental para la popularización de la música electrónica, con festivales masivos que reunían a miles de personas. Hoy en día, la música electrónica sigue evolucionando con subgéneros como el future bass, el tropical house y el lo-fi, adaptándose a los gustos de nuevas generaciones.</p>
             </article>
         </section>
         <hr>
+        
         <section id="hiphop">
             <article>
                 <h2 align="center">Hip-Hop</h2>
                 <hr>
                 <p>El Hip-Hop es un movimiento cultural que surgió en los años 70 en Nueva York. Combina el rap, el DJing, el breakdance y el graffiti. Es un género que ha dado voz a comunidades y ha influenciado la cultura popular mundial.</p>
                 <p>Elementos clave: ritmo (beat), rapeo (MCing), scratch (DJing) y samples de otras canciones.</p>
-                <p>El hip-hop nació en las block parties del Bronx, donde DJs como Kool Herc extendían los breaks de las canciones para que los bailarines mostraran sus movimientos. Pronto surgieron los MCs que animaban a la multitud, evolucionando hacia el rap lírico. El graffiti y el breakdance completaban esta expresión cultural urbana.</p>
-                <p>A lo largo de las décadas, el hip-hop ha desarrollado múltiples subgéneros como el gangsta rap, el conscious rap, el trap y el drill. Artistas como Tupac Shakur, The Notorious B.I.G., Jay-Z, Eminem y Kendrick Lamar han llevado el género a nuevas alturas artísticas, abordando temas sociales, políticos y personales con profundidad lírica.</p>
             </article>
         </section>
         <hr>
-        <section id="instrumental">
-            <article>
-                <h2 align="center">Instrumental</h2>
-                <hr>
-                <p>La música instrumental se caracteriza por la ausencia de letra, permitiendo que los instrumentos sean los protagonistas. Este género abarca desde la música ambiente hasta el jazz instrumental y las bandas sonoras cinematográficas.</p>
-                <p>Ejemplos destacados: música clásica sin voces, jazz instrumental, bandas sonoras de películas, new age, y música de videojuegos.</p>
-                <p>La música instrumental permite al oyente crear sus propias interpretaciones y emociones sin estar guiado por letras específicas. En el jazz, músicos como Miles Davis y John Coltrane exploraron la improvisación instrumental en obras maestras como "Kind of Blue" y "A Love Supreme".</p>
-                <p>En el ámbito cinematográfico, compositores como John Williams, Hans Zimmer y Ennio Morricone han creado bandas sonoras icónicas que se han convertido en parte fundamental de la experiencia fílmica. La música new age y ambiental, con artistas como Brian Eno, ha demostrado el poder de la música instrumental para crear atmósferas y estados de ánimo.</p>
-            </article>
-        </section>
-        <hr>
+        
         <section id="jazz">
             <article>
                 <h2 align="center">Jazz</h2>
                 <hr>
-                <p>El Jazz es un género musical que nació en las comunidades afroamericanas de Nueva Orleans a finales del siglo XIX. Se caracteriza por la improvisación, los ritmos sincopados y la libertad expresiva. Ha influenciado prácticamente todos los géneros musicales modernos.</p>
+                <p>El Jazz es un género musical que nació en las comunidades afroamericanas de Nueva Orleans a finales del siglo XIX. Se caracteriza por la improvisación, los ritmos sincopados y la libertad expresiva.</p>
                 <p>Estilos importantes: Dixieland, Swing, Bebop, Cool Jazz, Free Jazz, Fusion, y Latin Jazz.</p>
-                <p>El jazz surgió de la fusión de tradiciones musicales africanas y europeas, incorporando elementos del blues, ragtime y música espiritual. La improvisación es su elemento distintivo, permitiendo a los músicos crear espontáneamente dentro de estructuras armónicas establecidas.</p>
-                <p>A lo largo del siglo XX, el jazz evolucionó desde el estilo colectivo del Dixieland hasta las complejidades armónicas del Bebop, la relajación del Cool Jazz, la libertad del Free Jazz y las fusiones con el rock y la música latina. Figuras como Louis Armstrong, Duke Ellington, Charlie Parker, Miles Davis y John Coltrane no solo definieron el género, sino que revolucionaron la música en general.</p>
             </article>
         </section>
         <hr>
-        <section id="latina">
-            <article>
-                <h2 align="center">Latina</h2>
-                <hr>
-                <p>La música latina abarca una amplia variedad de géneros originarios de Latinoamérica y España. Se caracteriza por sus ritmos vibrantes y diversos, que incluyen salsa, bachata, cumbia, reggaeton y muchos otros. La música latina ha ganado popularidad mundial por su energía y capacidad para hacer bailar.</p>
-                <p>Países con mayor influencia: Cuba, Puerto Rico, República Dominicana, Colombia, México, Brasil y Argentina.</p>
-                <p>La música latina es el resultado del mestizaje entre influencias indígenas, africanas y europeas. Los ritmos africanos, traídos por los esclavos, se fusionaron con melodías y armonías europeas e instrumentos autóctonos, creando una rica variedad de géneros que varían según la región.</p>
-                <p>En las últimas décadas, la música latina ha experimentado un boom internacional gracias a artistas como Shakira, Ricky Martin, Enrique Iglesias y, más recientemente, el fenómeno del reggaeton con Bad Bunny, J Balvin y Karol G. Esta globalización ha llevado a fusiones con pop, hip-hop y EDM, expandiendo aún más su alcance e influencia.</p>
-            </article>
-        </section>
-        <hr>
-        <section id="pop">
-            <article>
-                <h2 align="center">Pop</h2>
-                <hr>
-                <p>La música pop es un género que busca la comercialidad y la popularidad masiva. Se caracteriza por melodías pegajosas, estructuras simples y letras accesibles. Ha dominado las listas de éxitos desde los años 50 hasta la actualidad.</p>
-                <p>Características: estructura verso-estribillo, duración generalmente entre 3-4 minutos, y enfoque en temas universales como el amor y las relaciones.</p>
-                <p>El pop surgió como una versión suavizada del rock and roll en los años 50, con artistas como Elvis Presley y Buddy Holly. En los 60, The Beatles revolucionaron el género, demostrando que la música comercial podía ser artísticamente ambiciosa. Los 80 vieron la era del video musical, con Michael Jackson y Madonna utilizando este medio para crear iconos globales.</p>
-                <p>En el siglo XXI, el pop ha absorbido influencias del R&B, hip-hop, EDM y música latina, creando un sonido cada vez más diverso. Artistas como Taylor Swift, Ariana Grande, Ed Sheeran y Billie Eilish han redefinido el género, abordando temas más personales y experimentando con producciones innovadoras mientras mantienen el enfoque en la melodía accesible.</p>
-            </article>
-        </section>
-        <hr>
-        <section id="regional">
-            <article>
-                <h2 align="center">Regional Mexicana</h2>
-                <hr>
-                <p>La música regional mexicana es un término que engloba diversos géneros musicales tradicionales de México. Incluye estilos como la banda, el mariachi, la norteña, la ranchera y muchos otros. Cada región de México tiene sus propios estilos musicales característicos que reflejan su cultura e identidad.</p>
-                <p>Instrumentos típicos: guitarra, vihuela, guitarrón, trompeta, acordeón, bajo sexto, y tololoche.</p>
-                <p>La música regional mexicana tiene profundas raíces en la historia del país, con influencias indígenas, españolas y africanas. La Revolución Mexicana (1910-1920) fue un período crucial para el desarrollo de muchos de estos géneros, que se convirtieron en vehículos de expresión de la identidad nacional.</p>
-                <p>En las últimas décadas, la música regional mexicana ha experimentado una modernización y fusión con otros géneros, dando lugar a estilos como la banda sinaloense, los corridos tumbados y fusiones con pop y hip-hop. Artistas como Christian Nodal, Natanael Cano y Grupo Firme han llevado estos sonidos tradicionales a nuevas audiencias, tanto en México como internacionalmente.</p>
-            </article>
-        </section>
-        <hr>
+        
         <section id="rock">
             <article>
                 <h2 align="center">Rock</h2>
                 <hr>
-                <p>El rock es un género musical que surgió en Estados Unidos en la década de 1950. Se caracteriza por el uso de guitarras eléctricas, batería y bajo, y suele tener un ritmo fuerte y marcado. El rock ha evolucionado en numerosos subgéneros y ha tenido un impacto profundo en la cultura popular mundial.</p>
+                <p>El rock es un género musical que surgió en Estados Unidos en la década de 1950. Se caracteriza por el uso de guitarras eléctricas, batería y bajo, y suele tener un ritmo fuerte y marcado.</p>
                 <p>Instrumentación básica: guitarra eléctrica, bajo eléctrico, batería y, a menudo, teclados.</p>
-                <p>El rock nació del rhythm and blues, el country y el gospel, con pioneros como Chuck Berry, Little Richard y Elvis Presley. La invasión británica de los 60, encabezada por The Beatles y The Rolling Stones, llevó el género a nuevas dimensiones creativas. Los 70 vieron la diversificación del rock en subgéneros como el hard rock, el punk y el rock progresivo.</p>
-                <p>El rock ha sido no solo un género musical, sino un fenómeno cultural que ha influido en la moda, el lenguaje y las actitudes sociales. Aunque su popularidad comercial ha fluctuado, sigue siendo una fuerza vital en la música, con bandas contemporáneas que continúan reinventando el género mientras mantienen su espíritu rebelde y energético.</p>
             </article>
         </section>
         <hr>
+        
         <section id="bachata">
             <article>
                 <h2 align="center">Latina - Bachata</h2>
                 <hr>
-                <p>La bachata es un género musical bailable originario de República Dominicana. Se caracteriza por su ritmo romántico y melancólico, con letras que hablan de amor y desamor. Es uno de los ritmos latinos más populares en el mundo.</p>
+                <p>La bachata es un género musical bailable originario de República Dominicana. Se caracteriza por su ritmo romántico y melancólico, con letras que hablan de amor y desamor.</p>
                 <p>Instrumentos principales: guitarra, güira, bongó y bajo. Artistas destacados: Romeo Santos, Aventura, Juan Luis Guerra.</p>
-                <p>La bachata surgió en los años 60 en los barrios marginados de República Dominicana, donde era considerada música vulgar y de clases bajas. Se caracterizaba por letras que hablaban de desamor, traición y sufrimiento, acompañadas de una guitarra y percusión sencilla.</p>
-                <p>En los años 90, la bachata experimentó una transformación radical con la incorporación de guitarras eléctricas, bajo y elementos de R&B, llevándola al mainstream internacional. Grupos como Aventura y artistas como Romeo Santos popularizaron el género globalmente, creando un sonido más pulido y comercial sin perder la esencia romántica y apasionada que lo caracteriza.</p>
             </article>
         </section>
         <hr>
+        
         <section id="cumbia">
             <article>
                 <h2 align="center">Latina - Cumbia</h2>
                 <hr>
                 <p>La cumbia es un género musical y baile folclórico de Colombia. Se ha expandido por toda Latinoamérica, adoptando características propias de cada región. Su ritmo alegre y contagioso la hace perfecta para cualquier celebración.</p>
                 <p>Instrumentos tradicionales: gaita, tambores, maracas y guache. Variaciones regionales: cumbia mexicana, cumbia argentina, cumbia peruana.</p>
-                <p>La cumbia tiene sus raíces en la costa caribeña de Colombia, donde se desarrolló a partir de la fusión de tradiciones musicales indígenas, africanas y españolas durante la época colonial. Originalmente era un baile de cortejo, donde las mujeres movían faldas largas mientras los hombres las perseguían con velas.</p>
-                <p>A lo largo del siglo XX, la cumbia se expandió por toda América Latina, adaptándose a cada cultura local. En México se incorporaron instrumentos de viento, creando la cumbia sonidera; en Argentina surgió la cumbia villera con letras que reflejaban la vida en los barrios marginales; en Perú se desarrolló la cumbia amazónica con influencias andinas. Esta capacidad de adaptación ha mantenido a la cumbia relevante por generaciones.</p>
             </article>
         </section>
-        <hr> 
+        <hr>
+        
         <section id="reggaeton">
             <article>
                 <h2 align="center">Latina - Reggaeton</h2>
                 <hr>
-                <p>El reggaeton es un género urbano que surgió en Puerto Rico en los años 90. Combina el reggae y el hip-hop con ritmos latinos. Es uno de los géneros más populares actualmente, dominando las listas de música a nivel mundial.</p>
+                <p>El reggaeton es un género urbano que surgió en Puerto Rico en los años 90. Combina el reggae y el hip-hop con ritmos latinos. Es uno de los géneros más populares actualmente.</p>
                 <p>Ritmo característico: dembow. Artistas influyentes: Daddy Yankee, Don Omar, Bad Bunny, J Balvin.</p>
-                <p>El reggaeton tiene sus raíces en el reggae en español de Panamá de los años 80, pero se desarrolló como género distintivo en Puerto Rico durante los 90. Inicialmente underground y controversial por sus letras explícitas, ganó popularidad masiva a principios de los 2000 con éxitos como "Gasolina" de Daddy Yankee.</p>
-                <p>En la última década, el reggaeton ha evolucionado significativamente, incorporando influencias del trap, pop y EDM. Artistas como Bad Bunny, J Balvin y Karol G han llevado el género a nuevas audiencias, colaborando con estrellas internacionales y abordando temas más diversos. El reggaeton moderno ha expandido su paleta sonora, experimentando con diferentes ritmos y producciones, mientras mantiene el característico dembow que lo define.</p>
             </article>
         </section>
-        <hr> 
-        <section id="salsa">
-            <article>
-                <h2 align="center">Latina - Salsa</h2>
-                <hr>
-                <p>La salsa es un género musical bailable que fusiona ritmos afrocaribeños como el son cubano, el mambo y la rumba. Nació en Nueva York en los años 60 y se ha convertido en uno de los géneros latinos más importantes y reconocidos mundialmente.</p>
-                <p>Instrumentación: piano, congas, timbales, bongó, trompetas, trombones y bajo. Figuras legendarias: Celia Cruz, Héctor Lavoe, Willie Colón.</p>
-                <p>La salsa surgió en los barrios latinos de Nueva York en los años 60, cuando músicos puertorriqueños, cubanos y dominicanos fusionaron el son cubano con jazz, rock y otros ritmos caribeños. El término "salsa" fue popularizado por la discográfica Fania Records, que agrupó bajo este nombre a diversos ritmos afrocaribeños.</p>
-                <p>La edad de oro de la salsa (décadas de 1970 y 1980) produjo artistas legendarios como Celia Cruz, Héctor Lavoe, Willie Colón y Rubén Blades, quien incorporó contenido social y político en sus letras. La salsa ha seguido evolucionando con fusiones como la salsa romántica de los 90 y la salsa urbana contemporánea, manteniendo su esencia bailable y su complejidad rítmica.</p>
-            </article>
-        </section>
-        <hr> 
-        <section id="merengue">
-            <article>
-                <h2 align="center">Latina - Merengue</h2>
-                <hr>
-                <p>El merengue es un género musical originario de República Dominicana. Se caracteriza por su ritmo rápido y alegre, siendo uno de los bailes nacionales del país. Es muy popular en toda Latinoamérica y comunidades latinas en el exterior.</p>
-                <p>Instrumentos típicos: acordeón, güira, tambora y saxofón. Estilos: merengue típico, merengue de orquesta.</p>
-                <p>El merengue tiene orígenes controvertidos, con teorías que lo vinculan a la música africana traída por esclavos, mientras otras sugieren influencias europeas. Lo cierto es que se desarrolló en el campo dominicano durante el siglo XIX, ganando popularidad nacional durante la dictadura de Rafael Trujillo, quien lo adoptó como símbolo de identidad dominicana.</p>
-                <p>En los años 80 y 90, el merengue experimentó un boom internacional gracias a artistas como Juan Luis Guerra, quien elevó el género con arreglos sofisticados y letras poáticas. Wilfrido Vargas modernizó el sonido incorporando influencias de disco y pop. Aunque su popularidad ha disminuido frente al auge de la bachata y el reggaeton, el merengue sigue siendo un pilar fundamental de la cultura dominicana.</p>
-            </article>
-        </section>
-        <hr> 
-        <section id="tango">
-            <article>
-                <h2 align="center">Latina - Tango</h2>
-                <hr>
-                <p>El tango es un género musical y baile originario de la región del Río de la Plata, principalmente Buenos Aires (Argentina) y Montevideo (Uruguay). Se caracteriza por su elegancia, pasión y melancolía.</p>
-                <p>Instrumento emblemático: bandoneón. Figuras icónicas: Carlos Gardel, Astor Piazzolla.</p>
-                <p>El tango nació a finales del siglo XIX en los arrabales de Buenos Aires y Montevideo, en ambientes marginales donde se mezclaban inmigrantes europeos, criollos y afroargentinos. Inicialmente era un baile prohibido y transgresor, que con el tiempo se fue refinando hasta convertirse en un símbolo de sofisticación.</p>
-                <p>La edad de oro del tango (décadas de 1930 a 1950) estuvo marcada por la figura de Carlos Gardel, cuyo legado perdura como el máximo ícono del género. En la segunda mitad del siglo XX, Astor Piazzolla revolucionó el tango con su "nuevo tango", incorporando elementos del jazz y la música clásica. Hoy el tango sigue vivo, tanto en su forma tradicional como en fusiones contemporáneas que lo mantienen relevante para nuevas generaciones.</p>
-            </article>
-        </section>
-        <hr> 
-
+        <hr>
+        
         <section id="banda">
             <article>
                 <h2 align="center">Regional - Banda</h2>
                 <hr>
-                <p>La banda es un género musical tradicional mexicano que utiliza principalmente instrumentos de viento y percusión. Originaria del estado de Sinaloa, se caracteriza por su sonido potente y festivo.</p>
+                <p>La banda es un género musical tradicional mexicano que utiliza principalmente instrumentos de viento y percusión. Originaria del estado de Sinaloa.</p>
                 <p>Instrumentación: trompetas, trombones, clarinetes, tuba, tambora y tarola. Grupos representativos: Banda El Recodo, Banda MS.</p>
-                <p>La banda sinaloense tiene sus raíces en las bandas militares europeas que llegaron a México durante el siglo XIX, especialmente durante la intervención francesa. Estas bandas se establecieron en Sinaloa, donde fueron adoptadas y adaptadas con instrumentación local, creando un sonido distintivo que se popularizó en las fiestas y celebraciones regionales.</p>
-                <p>En las últimas décadas, la banda ha experimentado una modernización significativa, incorporando elementos de otros géneros y expandiéndose más allá de sus fronteras regionales. La tecnobanda, que incorpora teclados electrónicos, y fusiones con cumbia y norteña han ampliado su atractivo. Grupos como Banda MS y La Arrolladora Banda El Limón han llevado el género a audiencias internacionales, manteniendo su esencia festiva y característica.</p>
             </article>
         </section>
-        <hr> 
-        <section id="nortena">
-            <article>
-                <h2 align="center">Regional - Norteña</h2>
-                <hr>
-                <p>La música norteña es un género tradicional del norte de México, especialmente popular en estados como Nuevo León, Tamaulipas y Coahuila. Combina influencias mexicanas y europeas.</p>
-                <p>Instrumentos característicos: acordeón, bajo sexto, contrabajo o tololoche, y redova. Exponentes destacados: Los Tigres del Norte, Ramón Ayala.</p>
-                <p>La música norteña se desarrolló a finales del siglo XIX en la región fronteriza entre México y Texas, donde inmigrantes alemanes, checos y polacos introdujeron el acordeón y los ritmos de polka y vals. Estos elementos se fusionaron con la tradición musical mexicana, creando un sonido distintivo que reflejaba la identidad de la región norteña.</p>
-                <p>Los Tigres del Norte, formados en los años 60, revolucionaron el género con los narcocorridos, que narraban historias del mundo del narcotráfico. Aunque controvertidos, estos corridos modernos han mantenido la tradición narrativa de la música norteña mientras abordan temas contemporáneos. La música norteña sigue siendo extremadamente popular, evolucionando con fusiones que incorporan elementos de pop y hip-hop sin perder su esencia.</p>
-            </article>
-        </section>
-        <hr> 
-        <section id="ranchera">
-            <article>
-                <h2 align="center">Regional - Ranchera</h2>
-                <hr>
-                <p>La ranchera es un género musical tradicional mexicano que expresa sentimientos patrióticos, amorosos o de desamor. Es uno de los géneros más representativos de la música mexicana.</p>
-                <p>Características: ritmo variable (vals, bolero, polka), letras sentimentales, y el característico grito mexicano. Íconos: Vicente Fernández, Jorge Negrete, Lola Beltrán.</p>
-                <p>La ranchera se desarrolló durante la Revolución Mexicana (1910-1920) como expresión del nacionalismo y la identidad rural mexicana. Sus letras reflejaban los valores del campo, el honor, el amor a la patria y las pasiones humanas, convirtiéndose en la banda sonora del México postrevolucionario.</p>
-                <p>La época de oro del cine mexicano (décadas de 1940 y 1950) fue crucial para la popularización de la ranchera, con figuras como Jorge Negrete, Pedro Infante y María Félix llevando el género a la pantalla grande. En décadas más recientes, Vicente Fernández se convirtió en el máximo exponente del género, conocido como "El Rey de la Música Ranchera". Aunque ha perdido terreno comercial frente a otros géneros, la ranchera mantiene un lugar especial en el corazón mexicano como símbolo de identidad cultural.</p>
-            </article>
-        </section>
-        <hr> 
-        <section id="mariachi">
-            <article>
-                <h2 align="center">Regional - Mariachi</h2>
-                <hr>
-                <p>El mariachi es un género musical tradicional mexicano originario del estado de Jalisco. Es reconocido mundialmente por sus trajes charros característicos y su repertorio festivo y emotivo.</p>
-                <p>Instrumentación: violines, trompetas, guitarra de golpe, vihuela, guitarrón y, ocasionalmente, arpa. Patrimonio Cultural Inmaterial de la Humanidad por la UNESCO.</p>
-                <p>El mariachi tradicional se originó en el occidente de México durante el siglo XIX, interpretado por grupos que tocaban en festividades religiosas y familiares. Originalmente no usaban el traje de charro ni trompetas - estos elementos se incorporaron en el siglo XX, especialmente con la popularización del género a través de la radio y el cine.</p>
-                <p>En 2011, la UNESCO declaró al mariachi como Patrimonio Cultural Inmaterial de la Humanidad, reconociendo su importancia como símbolo de identidad mexicana. Hoy, el mariachi sigue siendo una presencia vibrante en la cultura mexicana, desde las plazas de Garibaldi en la Ciudad de México hasta escenarios internacionales. Su repertorio incluye sones jaliscienses, rancheras, boleros, huapangos y valses mexicanos, interpretados con la pasión y energía que caracterizan a este género único.</p>
-            </article>
-        </section>
-        <hr> 
-        <section id="corrido">
-            <article>
-                <h2 align="center">Regional - Corrido</h2>
-                <hr>
-                <p>El corrido es un género musical narrativo mexicano que cuenta historias reales o ficticias sobre personajes, eventos históricos, hazañas o tragedias. Funciona como una crónica musical de la vida mexicana.</p>
-                <p>Estructura: introducción, desarrollo de la historia y desenlace o moraleja. Temáticas: revolucionarios, narcotráfico, migrantes, y héroes populares.</p>
-                <p>El corrido tiene sus raíces en el romance español del siglo XV, adaptado a la realidad mexicana durante el siglo XIX. Durante la Revolución Mexicana (1910-1920), el corrido se convirtió en el principal medio de comunicación popular, narrando las hazañas de figuras como Pancho Villa y Emiliano Zapata, así como batallas y eventos importantes.</p>
-                <p>En las últimas décadas, el corrido ha evolucionado hacia el narcocorrido, que narra historias del mundo del narcotráfico. Aunque controvertidos, estos corridos modernos mantienen la función tradicional del género como crónica de la realidad social. Artistas como Los Tigres del Norte y Chalino Sánchez popularizaron este subgénero, mientras que en años más recientes, músicos como Natanael Cano han creado el "corridos tumbados", fusionando el género tradicional con trap y hip-hop para atraer a audiencias más jóvenes.</p>
-            </article>
-        </section>
-        <hr> 
+        <hr>
+        
         <section id="rock-clasico">
             <article>
                 <h2 align="center">Rock - Clásico</h2>
                 <hr>
-                <p>El rock clásico se refiere a la música rock producida principalmente entre los años 60 y 80. Este período incluye bandas legendarias que definieron el sonido del rock y establecieron sus convenciones.</p>
+                <p>El rock clásico se refiere a la música rock producida principalmente entre los años 60 y 80. Este período incluye bandas legendarias que definieron el sonido del rock.</p>
                 <p>Bandas emblemáticas: The Beatles, The Rolling Stones, Led Zeppelin, Queen, The Who, y Pink Floyd.</p>
-                <p>El rock clásico abarca una amplia gama de estilos que se desarrollaron durante tres décadas fundamentales para el género. Los años 60 vieron la evolución desde el rock and roll simple hacia formas más complejas, con The Beatles liderando la experimentación en el estudio de grabación. Los 70 fueron la era del rock de estadio, con bandas como Led Zeppelin y Queen creando obras épicas diseñadas para grandes auditorios.</p>
-                <p>Este período también incluye subgéneros como el rock psicodélico, el rock progresivo, el glam rock y el southern rock. El rock clásico estableció muchos de los arquetipos que definirían la cultura rock: el guitar hero, el frontman carismático, el concepto de álbum como obra artística unificada, y la actitud rebelde que se convertiría en sinónimo del género. Aunque el término "clásico" sugiere algo del pasado, esta música sigue siendo increíblemente influyente y popular décadas después.</p>
-            </article>
-        </section>
-        <hr> 
-        <section id="rock-alternativo">
-            <article>
-                <h2 align="center">Rock - Alternativo</h2>
-                <hr>
-                <p>El rock alternativo surgió en los años 80 como una alternativa al mainstream rock. Se caracteriza por su sonido diverso, letras introspectivas y actitud independiente.</p>
-                <p>Subgéneros: grunge, indie rock, post-punk, shoegaze. Bandas representativas: Nirvana, Radiohead, R.E.M., The Cure.</p>
-                <p>El rock alternativo emergió de la escena underground estadounidense y británica de los años 80, ofreciendo una alternativa al rock comercial dominado por el hair metal y el new wave. Bandas como R.E.M., The Cure y The Smiths desarrollaron sonidos distintivos fuera de las corrientes principales, construyendo seguidores leales a través de giras constantes y releases en sellos independientes.</p>
-                <p>El éxito comercial de Nirvana a principios de los 90 llevó el rock alternativo al mainstream, inaugurando una era donde bandas antes consideradas "alternativas" dominaron las listas de éxitos. Esta comercialización llevó a debates sobre la autenticidad del género, pero también permitió que sonidos innovadores llegaran a audiencias masivas. En el siglo XXI, el rock alternativo ha seguido evolucionando, con bandas como Arcade Fire, The Strokes y Tame Impala incorporando influencias electrónicas y experimentales mientras mantienen el espíritu independiente del género.</p>
-            </article>
-        </section>
-        <hr> 
-        <section id="hard-rock">
-            <article>
-                <h2 align="center">Rock - Hard Rock</h2>
-                <hr>
-                <p>El hard rock es un subgénero del rock que se caracteriza por su sonido más pesado y agresivo que el rock tradicional, con distorsión en las guitarras y ritmos potentes.</p>
-                <p>Características: riffs de guitarra potentes, solos extensos, batería y bajo prominentes. Bandas icónicas: AC/DC, Guns N' Roses, Deep Purple, Aerosmith.</p>
-                <p>El hard rock surgió a finales de los años 60 como una evolución del blues rock y el rock psicodélico, con bandas como Led Zeppelin, Deep Purple y The Who sentando las bases del género. Estos grupos amplificaron el sonido del rock, incorporando riffs de guitarra más pesados, ritmos más contundentes y actitudes más intensas en el escenario.</p>
-                <p>Los años 80 representaron la edad de oro comercial del hard rock, con el auge del glam metal encabezado por bandas como Guns N' Roses, Mötley Crüe y Def Leppard. Este subgénero combinaba la potencia del hard rock con elementos visuales extravagantes y hooks pop accesibles. Aunque su popularidad comercial decayó en los 90 frente al grunge, el hard rock ha mantenido una base de seguidores leal, con bandas como Foo Fighters y The Black Keys continuando su legado en el siglo XXI.</p>
-            </article>
-        </section>
-        <hr> 
-        <section id="punk">
-            <article>
-                <h2 align="center">Rock - Punk</h2>
-                <hr>
-                <p>El punk rock surgió a mediados de los años 70 como una reacción contra la complejidad y comercialización del rock mainstream. Se caracteriza por su simplicidad, energía cruda y actitud anti-establishment.</p>
-                <p>Características: canciones cortas, ritmos rápidos, letras contestatarias y producción lo-fi. Bandas fundacionales: The Ramones, Sex Pistols, The Clash, The Stooges.</p>
-                <p>El punk emergió como una respuesta directa al rock progresivo y el arena rock de mediados de los 70, que muchos jóvenes consideraban pretenciosos y desconectados de la realidad. Bandas como The Ramones en Nueva York y Sex Pistols en Londres adoptaron un enfoque "menos es más", con canciones simples, rápidas y directas que cualquiera podía tocar.</p>
-                <p>La filosofía "hazlo tú mismo" (DIY) del punk empoderó a miles de jóvenes a formar bandas y crear sus propias publicaciones, sentando las bases para la escena indie que seguiría. Aunque el punk original fue de corta duración, su influencia fue inmensa, dando lugar a subgéneros como el hardcore, el post-punk, el new wave y el pop punk. Bandas como Green Day y The Offspring llevarían el sonido punk a audiencias masivas en los 90, demostrando la vigencia duradera de su espíritu rebelde.</p>
-            </article>
-        </section>
-        <hr> 
-        <section id="grunge">
-            <article>
-                <h2 align="center">Rock - Grunge</h2>
-                <hr>
-                <p>El grunge es un subgénero del rock alternativo que surgió a finales de los 80 en Seattle, Estados Unidos. Combina elementos del punk, hard rock y heavy metal, con letras que reflejan apatía, alienación y desencanto.</p>
-                <p>Bandas seminales: Nirvana, Pearl Jam, Soundgarden, Alice in Chains. Estética: sonido "sucio" con distorsión, dinámicas contrastantes y voces ásperas.</p>
-                <p>El grunge se desarrolló en la escena underground de Seattle a finales de los 80, donde bandas como Mudhoney y Mother Love Bone fusionaban el punk con el heavy metal, creando un sonido pesado pero melódico. La estética grunge rechazaba el glamour del rock de los 80, favoreciendo en su lugar ropa de segunda mano y una actitud de desaliño deliberado.</p>
-                <p>El éxito explosivo de Nirvana con "Nevermind" en 1991 llevó el grunge al mainstream, cambiando el panorama musical overnight. De repente, el sonido de Seattle dominaba las radios y los programas de MTV, y la estética grunge influenció la moda mundial. Aunque el movimiento fue de corta duración - marcado trágicamente por la muerte de Kurt Cobain en 1994 - su impacto fue profundo, terminando la era del hair metal y estableciendo el rock alternativo como fuerza comercial dominante en los 90.</p>
             </article>
         </section>
     </main>
-<hr>
+    
+    <hr>
+    
     <aside>
         <h3>Géneros más populares</h3>
         <ul>
@@ -355,9 +440,42 @@
             <li><a href="#electronica">Electrónica Global</a></li>
         </ul>
     </aside>
+    
     <hr>
+    
     <footer align="center">
-        <p><i class="fa fa-copyright"></i> 2025 Cancionero Digital - Todos los derechos reservados  <i class="fa fa-code"></i> | <i class="fa fa-music"></i> Desarrollado como practica Academica - APPWEB Práctica 04 <i class="fa fa-music"></i></p>
+        <p><i class="fa fa-copyright"></i> 2025 Cancionero Digital - Todos los derechos reservados <i class="fa fa-code"></i> | <i class="fa fa-music"></i> Desarrollado como práctica Académica - APPWEB Práctica 04 <i class="fa fa-music"></i></p>
     </footer>
+
+    <script>
+        // Función para manejar la navegación multinivel en dispositivos móviles
+        document.addEventListener('DOMContentLoaded', function() {
+            // Detectar si es un dispositivo móvil
+            const isMobile = window.innerWidth <= 768;
+            
+            if (isMobile) {
+                // Añadir evento de clic a los elementos de navegación principal
+                const navItems = document.querySelectorAll('.nav-item');
+                
+                navItems.forEach(item => {
+                    const navLink = item.querySelector('.nav-link');
+                    
+                    navLink.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        
+                        // Cerrar otros elementos abiertos
+                        navItems.forEach(otherItem => {
+                            if (otherItem !== item) {
+                                otherItem.classList.remove('active');
+                            }
+                        });
+                        
+                        // Alternar el estado activo del elemento actual
+                        item.classList.toggle('active');
+                    });
+                });
+            }
+        });
+    </script>
 </body>
 </html>

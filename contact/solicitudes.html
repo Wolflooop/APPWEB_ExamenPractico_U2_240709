@@ -1,88 +1,623 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="icon" type="image/x-icon" href="../Cancionero/Src/icon/img.ico">
-    <title>Cancionero --  240709 -- ¿Te gustaria ver tu cancion favorita? </title>
+    <link rel="icon" type="image/x-icon" href="../Cancionero/Src/icon/img.ico">
+    <title>Cancionero -- 240709 -- ¿Te gustaría ver tu canción favorita?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- VARIABLES DE COLOR (PALETA CYBERPUNK) --- */
+        :root {
+            /* Base de tus colores */
+            --morado-oscuro: #5b2a83;
+            --morado-medio: #6d1967;
+            --morado-claro: #8d2a73;
+            --neon-morado: #7700ff;
+            --neon-rosa: #ff0062;
+            --neon-azul: #2ad4e0;
+            --fondo-oscuro: #0f0a19;
+            
+            /* Mezcla con paletas proporcionadas */
+            --principal: #7d3cb3;
+            --secundario: #c445d4;
+            --acento-electrico: #2ad4e0;
+            --acento-calido: #ff7bac;
+            --texto-claro: #ffffff;
+            --texto-suave: rgba(255, 255, 255, 0.9);
+            --sombra-neon: 0 0 15px rgba(119, 0, 255, 0.8);
+            --sombra-rosa: 0 0 15px rgba(255, 0, 98, 0.7);
+            --sombra-azul: 0 0 15px rgba(42, 212, 224, 0.7);
+
+            /* Colores adicionales para el tema */
+            --fondo-principal: rgba(15, 10, 25, 0.95);
+            --fondo-articulo: rgba(255, 255, 255, 0.05);
+            --borde-articulo: 1px solid rgba(119, 0, 255, 0.3);
+        }
+
+        /* --- FUENTES Y TIPOGRAFÍA --- */
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, var(--fondo-oscuro) 0%, #1a1133, #2a1040, #0f0a19);
+            background-size: 400% 400%;
+            animation: slideBackground 15s ease infinite;
+            color: var(--texto-suave);
+            line-height: 1.7;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Efecto de partículas de fondo */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(119, 0, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 0, 98, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(42, 212, 224, 0.1) 0%, transparent 50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        @keyframes slideBackground {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- ESTILOS DEL CONTENEDOR PRINCIPAL --- */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        @keyframes pulse {
+            from {
+                text-shadow: 0 0 10px var(--neon-morado), 0 0 20px var(--neon-morado);
+            }
+            to {
+                text-shadow: 0 0 15px var(--neon-morado), 0 0 30px var(--neon-morado), 0 0 40px var(--neon-morado);
+            }
+        }
+
+        /* --- ESTILOS DEL FORMULARIO --- */
+        form {
+            background: var(--fondo-principal);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--neon-morado);
+        }
+
+        fieldset {
+            border: 1px solid rgba(119, 0, 255, 0.3);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        legend {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--acento-electrico);
+            padding: 0 15px;
+            text-shadow: 0 0 10px var(--sombra-azul);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        legend i {
+            font-size: 1.2rem;
+        }
+
+        /* --- ESTILOS DE CAMPOS DEL FORMULARIO --- */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--texto-suave);
+        }
+
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(119, 0, 255, 0.3);
+            border-radius: 8px;
+            color: var(--texto-claro);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--neon-azul);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 10px rgba(42, 212, 224, 0.3);
+        }
+
+        textarea {
+            resize: none;
+            text-align: center;
+            min-height: 200px;
+        }
+
+        /* --- ESTILOS PARA CHECKBOX --- */
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .checkbox-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        input[type="checkbox"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            height: 0;
+            width: 0;
+        }
+
+        .checkmark {
+            margin-bottom: -10px;
+            margin-left: 9.5ric;
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 25px;
+            width: 25px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--neon-azul);
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox-wrapper:hover input ~ .checkmark {
+            background-color: rgba(42, 212, 224, 0.2);
+        }
+
+        .checkbox-wrapper input:checked ~ .checkmark {
+            background-color: var(--neon-azul);
+            box-shadow: 0 0 10px var(--sombra-azul);
+        }
+
+        .checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+            left: 9px;
+            top: 5px;
+            width: 5px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 3px 3px 0;
+            transform: rotate(45deg);
+        }
+
+        .checkbox-wrapper input:checked ~ .checkmark:after {
+            display: block;
+        }
+
+        /* --- ESTILOS PARA SELECT MULTIPLE --- */
+        select[multiple] {
+            height: 150px;
+        }
+
+        select option {
+            padding: 8px;
+            background: rgba(0, 0, 0, 0.3);
+            color: var(--texto-suave);
+        }
+
+        select option:hover {
+            background: rgba(42, 212, 224, 0.2);
+        }
+
+        /* --- ESTILOS PARA INPUTS DE ARCHIVO --- */
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-input-wrapper input[type=file] {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .file-input-label {
+            display: block;
+            padding: 12px 15px;
+            background: rgba(119, 0, 255, 0.1);
+            border: 1px dashed var(--neon-morado);
+            border-radius: 8px;
+            color: var(--texto-suave);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .file-input-label:hover {
+            background: rgba(119, 0, 255, 0.2);
+            border-color: var(--neon-azul);
+            box-shadow: 0 0 10px rgba(42, 212, 224, 0.3);
+        }
+
+        .file-input-label i {
+            margin-right: 10px;
+        }
+
+        .file-name {
+            margin-top: 5px;
+            font-size: 0.9rem;
+            color: var(--acento-electrico);
+            text-align: center;
+        }
+
+        /* --- ESTILOS PARA BOTÓN DE ENVÍO --- */
+        .submit-btn {
+            background: linear-gradient(45deg, var(--principal), var(--secundario));
+            color: var(--texto-claro);
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            font-family: 'Orbitron', sans-serif;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 30px auto 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px var(--sombra-rosa);
+            background: linear-gradient(45deg, var(--acento-calido), var(--neon-rosa));
+        }
+
+        /* --- ESTILOS PARA SEPARADORES --- */
+        hr {
+            border: 0;
+            height: 1px;
+            background-image: linear-gradient(to right, transparent, var(--acento-calido), transparent);
+            margin: 30px 0;
+        }
+
+        h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--acento-electrico);
+            margin: 25px 0 15px;
+            text-shadow: 0 0 10px var(--sombra-azul);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* --- ESTILOS PARA MENSAJES DE VALIDACIÓN --- */
+        .error-message {
+            color: var(--neon-rosa);
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .form-group.error input {
+            border-color: var(--neon-rosa);
+            box-shadow: 0 0 10px rgba(255, 0, 98, 0.3);
+        }
+
+        .form-group.error .error-message {
+            display: block;
+        }
+
+        /* --- ESTILOS PARA INDICADOR DE REQUERIDO --- */
+        .required {
+            color: var(--neon-rosa);
+            margin-left: 3px;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+            
+            form {
+                padding: 20px;
+            }
+            
+            fieldset {
+                padding: 15px;
+            }
+            
+            legend {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            form {
+                padding: 15px;
+            }
+            
+            fieldset {
+                padding: 10px;
+            }
+            
+            legend {
+                font-size: 1rem;
+            }
+            
+            .submit-btn {
+                padding: 12px 20px;
+                font-size: 1rem;
+            }
+        }
+    </style>
 </head>
 <body>
-    <h2>FORMULARIO DE SOLICITUD DE NUEVA CANCION</h2>
-
-        <form>
-            
+    <div class="container">
+        <h2><i class="fas fa-music"></i> FORMULARIO DE SOLICITUD DE NUEVA CANCIÓN</h2>
+        
+        <form id="songForm">
             <fieldset>
-                <legend>
-                    Datos de la Cancion: 
-                </legend>
-                <br>
-                <label for="nombreCancion"> Nombre de la Cancion:  </label>
-                <input type="text" name="nombreCancion" id="nombreCancion" size="50" required placeholder="Por favor ingresa el nombre de la cancion..."></input>
-                <br><br>
-                <label for="autoresCancion">Autor (es):  </label>
-                <input type="text" name="autoresCancion" id="autoresCancion" size="80" placeholder="Ingresa al autor con su nombre completo y serparados por una coma (,)" required>
-                <br><br>
-                <label for="IntrepreteCancion">Intréprete:  </label>
-                <input type="text" name="IntrepreteCancion" id="IntrepreteCancion" size="50" required placeholder="Cantante Solista o Grupo Grupal Musical al que Intrépreta la cancion">
-                <br><br>
-                <label for="generoMusical">Escoge el (los) genero(s) al que pertences:  </label>
-                <select name="" id="" multiple>
-                    <option>Banda</option>
-                    <option>Rock</option>
-                    <option>Pop</option>
-                    <Option>Eletronica</Option>
-                    <option>Hip Hop</option>
-                    <optgroup label="Latina">
-                        <option>Reggae</option>
-                        <option>Reggaeton</option>
-                        <option>Salsa</option>
-                        <option>Bachata</option>
-                        <option>Trap</option>
-                         <option>Cumbia</option>
-                    </optgroup>
-                    <option>Intrumental</option>
-                    <option>Jazz</option>
-                    <optgroup label="Regional">
-                        <option>Huapangos</option>
-                        <option>Mariachi</option>
-                        <option>Ranchera</option>
-                        <option>Corridos</option>
-                        <option>Norteña</option>
-                    </optgroup>
-                    <optgroup label="Rock">
-                        <option>Alternativo</option>
-                        <option>Drilpop</option>
-                        <option>Grunge</option>
-                        <option>Heavy Metal</option>
-                        <option>Indie</option>
-                        <option>Progresivo</option>
-                        <option>Punk</option>
-                    </optgroup>
-                </select>
-                <br><br>
-                <label for="contenidoSugestivo"> Contenido Sugestivo (Palabras altizonantes, doble sentido, frases alusivas, sexistas o de consumo de estupefacientes) </i> </label>
-                <input type="checkbox" id="contenidoSugestivo" name="contenidoSugestivo">
+                <legend><i class="fas fa-info-circle"></i> Datos de la Canción</legend>
+                
+                <div class="form-group">
+                    <label for="nombreCancion">Nombre de la Canción: <span class="required">*</span></label>
+                    <input type="text" name="nombreCancion" id="nombreCancion" required placeholder="Por favor ingresa el nombre de la canción...">
+                    <div class="error-message">Por favor, ingresa el nombre de la canción</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="autoresCancion">Autor(es): <span class="required">*</span></label>
+                    <input type="text" name="autoresCancion" id="autoresCancion" required placeholder="Ingresa al autor con su nombre completo y separados por una coma (,)">
+                    <div class="error-message">Por favor, ingresa al menos un autor</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="interpreteCancion">Intérprete: <span class="required">*</span></label>
+                    <input type="text" name="interpreteCancion" id="interpreteCancion" required placeholder="Cantante Solista o Grupo Grupal Musical al que Intérpreta la canción">
+                    <div class="error-message">Por favor, ingresa el intérprete de la canción</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="generoMusical">Escoge el(los) género(s) al que pertenece: <span class="required">*</span></label>
+                    <select name="generoMusical" id="generoMusical" multiple required>
+                        <option value="banda">Banda</option>
+                        <option value="rock">Rock</option>
+                        <option value="pop">Pop</option>
+                        <option value="electronica">Electrónica</option>
+                        <option value="hiphop">Hip Hop</option>
+                        <optgroup label="Latina">
+                            <option value="reggae">Reggae</option>
+                            <option value="reggaeton">Reggaeton</option>
+                            <option value="salsa">Salsa</option>
+                            <option value="bachata">Bachata</option>
+                            <option value="trap">Trap</option>
+                            <option value="cumbia">Cumbia</option>
+                        </optgroup>
+                        <option value="instrumental">Instrumental</option>
+                        <option value="jazz">Jazz</option>
+                        <optgroup label="Regional">
+                            <option value="huapangos">Huapangos</option>
+                            <option value="mariachi">Mariachi</option>
+                            <option value="ranchera">Ranchera</option>
+                            <option value="corridos">Corridos</option>
+                            <option value="nortena">Norteña</option>
+                        </optgroup>
+                        <optgroup label="Rock">
+                            <option value="alternativo">Alternativo</option>
+                            <option value="drilpop">Drilpop</option>
+                            <option value="grunge">Grunge</option>
+                            <option value="heavy-metal">Heavy Metal</option>
+                            <option value="indie">Indie</option>
+                            <option value="progresivo">Progresivo</option>
+                            <option value="punk">Punk</option>
+                        </optgroup>
+                    </select>
+                    <div class="error-message">Por favor, selecciona al menos un género musical</div>
+                </div>
+                
+                <div class="checkbox-group">
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="contenidoSugestivo" name="contenidoSugestivo">
+                        <span class="checkmark"></span>
+                    </div>
+                    <label for="contenidoSugestivo">Contenido Sugestivo (Palabras altisonantes, doble sentido, frases alusivas, sexistas o de consumo de estupefacientes)</label>
+                </div>
+                
                 <hr>
-                <h3>Letra de la cancion</h3>
-                <textarea cols="200" rows="10" name="" id="" style="resize: none; text-align: center;">
-                </textarea>
-                <br><br>
-                <h3>Multimedia</h3>
-                <label for="audioCancion">Archivo de Audio (p.e.: audio.mp3)</label>
-                <input type="file" id="audioCancion" name="audioCancion"  accept=".mp3 , .mav,.midi,.acc,.wna">
-                <br><br>
-                <label for="VideoCancion">Archivo de Video (p.e. : video.mp4)</label>
-                <input type="file" name="VideoCancion" id="VideoCancion" accept=".mp4 , .avi , .webn , .mov , .mkv , .fiv">
-                <br><br>
-                <label for="portadaCancion">Archivo de Imagen (p.e. : portada.png)</label>
-                <input type="file" name="portadaCancion" id="portadaCancion"  accept=".jpg , .jpeg , .bmp , .png , .git , .webp , .liff , .svg">
-                <br><br><br><br>
-                <input type="submit" value="Registrar Cancion">
-
-
+                
+                <h3><i class="fas fa-align-left"></i> Letra de la canción</h3>
+                <div class="form-group">
+                    <textarea name="letraCancion" id="letraCancion" placeholder="Ingresa aquí la letra completa de la canción..."></textarea>
+                </div>
+                
+                <h3><i class="fas fa-photo-video"></i> Multimedia</h3>
+                
+                <div class="form-group">
+                    <label for="audioCancion">Archivo de Audio (p.e.: audio.mp3)</label>
+                    <div class="file-input-wrapper">
+                        <input type="file" id="audioCancion" name="audioCancion" accept=".mp3,.wav,.midi,.aac,.wma">
+                        <label for="audioCancion" class="file-input-label">
+                            <i class="fas fa-music"></i> Seleccionar archivo de audio
+                        </label>
+                    </div>
+                    <div class="file-name" id="audioFileName">Ningún archivo seleccionado</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="videoCancion">Archivo de Video (p.e.: video.mp4)</label>
+                    <div class="file-input-wrapper">
+                        <input type="file" id="videoCancion" name="videoCancion" accept=".mp4,.avi,.webm,.mov,.mkv,.gif">
+                        <label for="videoCancion" class="file-input-label">
+                            <i class="fas fa-video"></i> Seleccionar archivo de video
+                        </label>
+                    </div>
+                    <div class="file-name" id="videoFileName">Ningún archivo seleccionado</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="portadaCancion">Archivo de Imagen (p.e.: portada.png)</label>
+                    <div class="file-input-wrapper">
+                        <input type="file" id="portadaCancion" name="portadaCancion" accept=".jpg,.jpeg,.bmp,.png,.gif,.webp,.tiff,.svg">
+                        <label for="portadaCancion" class="file-input-label">
+                            <i class="fas fa-image"></i> Seleccionar archivo de imagen
+                        </label>
+                    </div>
+                    <div class="file-name" id="portadaFileName">Ningún archivo seleccionado</div>
+                </div>
+                
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i> Registrar Canción
+                </button>
             </fieldset>
-
         </form>
+    </div>
 
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Manejo de nombres de archivos seleccionados
+            const audioInput = document.getElementById('audioCancion');
+            const videoInput = document.getElementById('videoCancion');
+            const portadaInput = document.getElementById('portadaCancion');
+            
+            const audioFileName = document.getElementById('audioFileName');
+            const videoFileName = document.getElementById('videoFileName');
+            const portadaFileName = document.getElementById('portadaFileName');
+            
+            audioInput.addEventListener('change', function() {
+                audioFileName.textContent = this.files.length > 0 ? this.files[0].name : 'Ningún archivo seleccionado';
+            });
+            
+            videoInput.addEventListener('change', function() {
+                videoFileName.textContent = this.files.length > 0 ? this.files[0].name : 'Ningún archivo seleccionado';
+            });
+            
+            portadaInput.addEventListener('change', function() {
+                portadaFileName.textContent = this.files.length > 0 ? this.files[0].name : 'Ningún archivo seleccionado';
+            });
+            
+            // Validación del formulario
+            const songForm = document.getElementById('songForm');
+            
+            songForm.addEventListener('submit', function(event) {
+                let isValid = true;
+                
+                // Validar campos obligatorios
+                const requiredFields = songForm.querySelectorAll('[required]');
+                
+                requiredFields.forEach(field => {
+                    const formGroup = field.closest('.form-group');
+                    
+                    if (!field.value.trim()) {
+                        formGroup.classList.add('error');
+                        isValid = false;
+                    } else {
+                        formGroup.classList.remove('error');
+                    }
+                });
+                
+                // Validar select multiple
+                const generoMusical = document.getElementById('generoMusical');
+                if (generoMusical.selectedOptions.length === 0) {
+                    generoMusical.closest('.form-group').classList.add('error');
+                    isValid = false;
+                } else {
+                    generoMusical.closest('.form-group').classList.remove('error');
+                }
+                
+                if (!isValid) {
+                    event.preventDefault();
+                    
+                    // Mostrar mensaje de error general
+                    const errorMessage = document.createElement('div');
+                    errorMessage.className = 'error-message';
+                    errorMessage.style.display = 'block';
+                    errorMessage.style.marginBottom = '20px';
+                    errorMessage.textContent = 'Por favor, completa todos los campos obligatorios';
+                    
+                    songForm.insertBefore(errorMessage, songForm.firstChild);
+                    
+                    // Eliminar mensaje después de 5 segundos
+                    setTimeout(() => {
+                        errorMessage.remove();
+                    }, 5000);
+                }
+            });
+            
+            // Limpiar errores al modificar campos
+            const inputs = songForm.querySelectorAll('input, textarea, select');
+            inputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    const formGroup = this.closest('.form-group');
+                    if (formGroup) {
+                        formGroup.classList.remove('error');
+                    }
+                });
+            });
+        });
+    </script>
 </body>
 </html>
