@@ -136,6 +136,7 @@ Proyecto académico sin fines de lucro.
 © 2025 Cancionero Digital — Todos los derechos reservados.
 
 
+
 =======
 ﻿# 🎵 APPWEB_ExamenPractico_U2_240709
 
@@ -264,7 +265,7 @@ El diseño busca una apariencia moderna, con:
 **Diego Garrido Castillo**  
 Proyecto desarrollado como **Práctica Académica - APPWEB Práctica 05 (Unidad 2)**  
 📅 Año: 2025  
-📚 Instituto: [Agrega aquí el nombre de tu institución o docente]
+📚 Instituto: [Universidad Tecnologica de Xicotepec de Juarez (UTXJ)]
 
 ---
 
